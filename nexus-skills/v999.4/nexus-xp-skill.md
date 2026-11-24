@@ -6,8 +6,9 @@
 
 ## Section: `jiffy_xp` — "Jiffy - XP & Levels (global)"
 One global section with the global XP settings: points, levels, bonus lessons, level-up, texts and the
-accent color. It shows nothing itself except the level-up popup, and sits last on the product, post
-and categories page (last in the editor sidebar). Students earn XP for their progress; levels turn that XP into a title.
+accent color. It shows nothing itself except the level-up popup. It sits last on the product and
+categories page (last in the editor sidebar) and on the post page right after the completion popup,
+above the paywall. Students earn XP for their progress; levels turn that XP into a title.
 XP is recalculated on every page load from Kajabi's own progress data, so it always matches the
 course and is never lost:
 
@@ -39,8 +40,9 @@ Where students see it (each place has its own show/hide setting, see the other s
   chip or pill. Unmarking the lesson takes its XP off at once (lesson, plus a module or course it
   completed, plus bonus points), counting down. The level-up popup follows on the product page.
 - **Rewards tab** — `jiffy_categories_rewards.xp_overview` (show/hide; always first, above the badges) plus its `xp_*` texts and
-  styling (categories skill): the full overview with
-  XP, level, stats (lessons, modules, badges, bonus lessons), the level ladder and how to earn XP.
+  styling (categories skill): the full overview with XP, level and bar, progress blocks (lessons,
+  modules, badges, bonus lessons, course %), and four panels: module progress, an XP breakdown donut
+  (earned XP per source in lightness steps of `bar_color`), the bonus lessons as links, and the level ladder.
 
 XP is not visible in the Kajabi mobile app or a branded app: those ignore the theme.
 
@@ -91,10 +93,10 @@ Two headers. The icon itself is a theme setting: `icon_xp` in Settings → Jiffy
 | Setting ID | Label | Type | Default | Notes |
 |---|---|---|---|---|
 | `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (banner pill without "Create pill" or with Button style Outline, action bar chip with Button fill None, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text colour. On a filled pill or filled action bar button the icon follows the button text instead. The icons flying in after a popup take the colour of the icon they land in. Blank: the colour of the text around it (banner text, action bar button text, Rewards text), so it always stays readable. |
-| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview). Blank: primary color. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
+| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses five lightness steps of this colour's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
 | `bar_gradient` | Bar gradient | select | `"none"` | `"none"` or `"linear"`. Fill only, always left to right (no angle setting). |
 | `bar_gradient_color` | Bar gradient second color | color | `""` | Blank: a clearly lighter (dark bar, 50% white) or darker (light bar, 35% black) shade. Hidden while `bar_gradient` = none. |
-| `bar_track_color` | Track color | color | `""` | The empty part of the bar, one flat colour. Blank: `#bbbbbb`. |
+| `bar_track_color` | Track color | color | `""` | The empty part of the bar, one flat colour; also the module mini bars and (softened) the track of the Rewards XP breakdown donut. Blank: `#bbbbbb`. |
 
 
 ### Block: `xp_level` — "Level"

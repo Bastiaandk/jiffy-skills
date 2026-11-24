@@ -139,34 +139,43 @@ With `badges_position` = `"none"` the badges still render hidden, so XP & Levels
 
 ### Group: XP & Levels Overview
 The XP overview on the Rewards tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; points, levels and
-the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview is always the first part of the tab, above the badges. Every setting below except
+the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview is always the first part of the tab, above the badges:
+the head (title, total, level, bar), the progress blocks, then four panels two by two — module progress and XP chart,
+bonus lessons and levels. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
+takes the full width, and on mobile every panel does. Every setting below except
 `xp_overview` is hidden when `xp_overview` = `"hide"`; the texts of a hidden part are hidden too.
 
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `xp_show_max` | Maximum XP | pill_tabs | `"show"`, `"hide"` | `"show"` | The "/ 1,120" after the total. |
-| `xp_show_stats` | Progress blocks | pill_tabs | `"show"`, `"hide"` | `"show"` | The blocks share the row; badges and bonus hide by themselves when there are none. |
-| `xp_show_levels` | Levels list | pill_tabs | `"show"`, `"hide"` | `"show"` | With one of the two lists hidden, the other takes the full width. |
-| `xp_show_earn` | How to earn XP | pill_tabs | `"show"`, `"hide"` | `"show"` | |
+| `xp_show_sources` | Progress blocks | pill_tabs | `"show"`, `"hide"` | `"show"` | One row of blocks under the bar: lessons, modules, badges, bonus lessons (done / total) and course (% of lessons done). A block without points or items hides; the others share the row. Two per row on mobile. |
+| `xp_show_modules` | Module progress | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. Every module (top-level category with at least one lesson, subcategory lessons included) in outline order: the title as a link, a mini bar in the XP bar colours, done / total, a check when complete. A locked module shows a lock, a scheduled one a calendar, both without a link. More than 10 modules: the list starts at the first open module (all done: the last 10), the completed ones before it fold into one line, and a button shows all. |
+| `xp_show_chart` | XP chart | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel "XP breakdown": a donut of all XP in the course with the total in the middle; each source an arc of what it earned, the rest the track. Five lightness steps of `jiffy_xp.bar_color`, dark to light: lessons, modules, badges, bonus lessons, course. A legend gives each source earned / maximum XP; the progress blocks get a matching dot. |
+| `xp_show_bonus` | Bonus lessons | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. The bonus lessons of `jiffy_xp` as links with their XP, a check when done, a lock when locked. Read from the outline cache, so a lesson can appear a moment after the page. Hidden when there are no bonus lessons. |
+| `xp_show_levels` | Levels list | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel: the level ladder. |
 | `xp_title` | Title | text | — | `"Your progress"` | |
-| `xp_stat_lessons` / `xp_stat_modules` / `xp_stat_badges` / `xp_stat_bonus` | Lessons / Modules / Badges / Bonus lessons | text | — | `"Lessons"`, `"Modules"`, `"Badges"`, `"Bonus lessons"` | Stat labels. The badges and bonus stats hide when there are none. |
+| `xp_source_lessons` / `_modules` / `_course` / `_badges` / `_bonus` | Name: lessons / modules / course / badges / bonus lessons | text | — | `"Lessons"`, `"Modules"`, `"Course"`, `"Badges"`, `"Bonus lessons"` | Used by the progress blocks and the chart legend, so they stay visible when the blocks are hidden. |
+| `xp_modules_title` | Module progress title | text | — | `"Modules"` | |
+| `xp_modules_done` | Completed modules line | text | — | `"{n} modules completed"` | The fold line above a long list. `{n}` is the number. |
+| `xp_modules_all` | Show all button | text | — | `"Show all {n} modules"` | `{n}` is the number of modules. |
+| `xp_modules_less` | Show less button | text | — | `"Show less"` | |
+| `xp_chart_title` | XP chart title | text | — | `"XP breakdown"` | |
+| `xp_bonus_title` | Bonus lessons title | text | — | `"Bonus lessons"` | |
 | `xp_ladder_title` | Levels title | text | — | `"Levels"` | |
-| `xp_earn_title` | How to earn title | text | — | `"How to earn XP"` | |
-| `xp_earn_lesson` / `_module` / `_course` / `_badge` / `_bonus` | Earn: … | text | — | `"Complete a lesson"`, `"Complete a module"`, `"Complete the course"`, `"Unlock a badge"`, `"Complete a bonus lesson"` | A row with 0 XP is hidden. |
 | `xp_background_color` | Background color | color | hex or `""` | `""` | Blank: none. |
 | `xp_background_gradient` | Background Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the overview background. |
 | `xp_background_gradient_color` | Background Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `xp_background_gradient_angle` | Background Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `xp_text_color` | Text color | color | hex or `""` | `""` | Blank: theme text color. |
-| `xp_block_background` | Background color (XP blocks styling) | color | hex or `""` | `""` | The stat blocks and the two lists. Blank: no background, the lists sit flush. With a colour the blocks and lists get it (lists with padding) and the text turns light or dark to match. |
-| `xp_block_gradient` | Gradient (XP blocks styling) | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the blocks background (blank: page colour). |
-| `xp_block_gradient_color` | Gradient second color (XP blocks styling) | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
-| `xp_block_gradient_angle` | Gradient angle (XP blocks styling) | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
+| `xp_block_background` | Background color (XP panels styling) | color | hex or `""` | `""` | The progress blocks and the four panels. Blank: no background, the panels sit flush. With a colour the blocks and panels get it (panels with padding) and the text turns light or dark to match. |
+| `xp_block_gradient` | Gradient (XP panels styling) | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the blocks background (blank: page colour). |
+| `xp_block_gradient_color` | Gradient second color (XP panels styling) | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
+| `xp_block_gradient_angle` | Gradient angle (XP panels styling) | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `xp_shadow` | Add shadow | checkbox | `true` / `false` | `"false"` | |
 | `xp_border_type` | Border type | select | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"double"`, `"ridge"` | `"none"` | |
 | `xp_border_width` | Border width | range | 0–50 px | `"1"` | Hidden when `xp_border_type` = `"none"`. |
 | `xp_border_color` | Border color | color | hex or `""` | `""` | Blank: the overview's text colour (`xp_text_color` or the theme text colour). Hidden when `xp_border_type` = `"none"`. |
-| `xp_border_radius` | Border radius | range | 0–40 px | `"8"` | Section, stat blocks and the two lists. |
+| `xp_border_radius` | Border radius | range | 0–40 px | `"8"` | Section, progress blocks and panels. |
 | `xp_padding` | Padding | spacer | top/right/bottom/left px | placeholder 20 | Empty side: 20px. |
 
 The `ba_*` override is all-or-nothing: as soon as any of the three is set, the badge area gets a forced background — `ba_background_color`, or theme `text_area_background` when that one is blank. With all three empty/off, the badges section keeps its own colours. An own colour or gradient here replaces the badges section's own gradient on this tab.
