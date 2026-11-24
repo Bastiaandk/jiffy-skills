@@ -140,34 +140,36 @@ With `badges_position` = `"none"` the badges still render hidden, so XP & Levels
 ### Group: XP & Levels Overview
 The XP overview on the Rewards tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; points, levels and
 the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview is always the first part of the tab, above the badges:
-the head (title, total, level, bar), the progress blocks, then four panels two by two — module progress and XP chart,
-bonus lessons and levels. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
+the head (title, total, level, bar), the progress blocks, then five panels two by two — module progress and XP chart,
+bonus lessons and extra rewards, levels. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
 takes the full width, and on mobile every panel does. Every setting below except
 `xp_overview` is hidden when `xp_overview` = `"hide"`; the texts of a hidden part are hidden too.
 
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `xp_show_max` | Maximum XP | pill_tabs | `"show"`, `"hide"` | `"show"` | The "/ 1,120" after the total. |
-| `xp_show_sources` | Progress blocks | pill_tabs | `"show"`, `"hide"` | `"show"` | One row of blocks under the bar: lessons, modules, badges, bonus lessons (done / total) and course (% of lessons done). A block without points or items hides; the others share the row. Two per row on mobile. |
+| `xp_show_sources` | Progress blocks | pill_tabs | `"show"`, `"hide"` | `"show"` | One row of blocks under the bar: lessons, modules, badges, bonus lessons, extra rewards (done / total) and course (% of lessons done). A block without points or items hides; the others share the row. Two per row on mobile. |
 | `xp_show_modules` | Module progress | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. Every module (top-level category with at least one lesson, subcategory lessons included) in outline order: the title as a link, a mini bar in the XP bar colours, done / total, a check when complete. A locked module shows a lock, a scheduled one a calendar, both without a link. More than 10 modules: the list starts at the first open module (all done: the last 10), the completed ones before it fold into one line, and a button shows all. |
-| `xp_show_chart` | XP chart | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel "XP breakdown": a donut of all XP in the course with the total in the middle; each source an arc of what it earned, the rest the track. Five lightness steps of `jiffy_xp.bar_color`, dark to light: lessons, modules, badges, bonus lessons, course. A legend gives each source earned / maximum XP; the progress blocks get a matching dot. |
+| `xp_show_chart` | XP chart | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel "XP breakdown": a donut of all XP in the course with the total in the middle; each source an arc of what it earned, the rest the track. Six lightness steps of `jiffy_xp.bar_color`, dark to light: lessons, modules, badges, bonus lessons, extra rewards, course. A legend gives each source earned / maximum XP; the progress blocks get a matching dot. |
 | `xp_show_bonus` | Bonus lessons | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. The bonus lessons of `jiffy_xp` as links with their XP, a check when done, a lock when locked. Read from the outline cache, so a lesson can appear a moment after the page. Hidden when there are no bonus lessons. |
+| `xp_show_offers` | Extra rewards | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. The `xp_offer` blocks of `jiffy_xp`: owned ones with a check; the others with their XP, the hint under the name and the name as a link when the block has one. A block set to "When earned" appears once owned. Hidden when there are none. |
 | `xp_show_levels` | Levels list | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel: the level ladder. |
 | `xp_title` | Title | text | — | `"Your progress"` | |
-| `xp_source_lessons` / `_modules` / `_course` / `_badges` / `_bonus` | Name: lessons / modules / course / badges / bonus lessons | text | — | `"Lessons"`, `"Modules"`, `"Course"`, `"Badges"`, `"Bonus lessons"` | Used by the progress blocks and the chart legend, so they stay visible when the blocks are hidden. |
+| `xp_source_lessons` / `_modules` / `_course` / `_badges` / `_bonus` / `_offers` | Name: lessons / modules / course / badges / bonus lessons / extra rewards | text | — | `"Lessons"`, `"Modules"`, `"Course"`, `"Badges"`, `"Bonus lessons"`, `"Extra rewards"` | Used by the progress blocks and the chart legend, so they stay visible when the blocks are hidden. |
 | `xp_modules_title` | Module progress title | text | — | `"Modules"` | |
 | `xp_modules_done` | Completed modules line | text | — | `"{n} modules completed"` | The fold line above a long list. `{n}` is the number. |
 | `xp_modules_all` | Show all button | text | — | `"Show all {n} modules"` | `{n}` is the number of modules. |
 | `xp_modules_less` | Show less button | text | — | `"Show less"` | |
 | `xp_chart_title` | XP chart title | text | — | `"XP breakdown"` | |
 | `xp_bonus_title` | Bonus lessons title | text | — | `"Bonus lessons"` | |
+| `xp_offers_title` | Extra rewards title | text | — | `"Extra rewards"` | |
 | `xp_ladder_title` | Levels title | text | — | `"Levels"` | |
 | `xp_background_color` | Background color | color | hex or `""` | `""` | Blank: none. |
 | `xp_background_gradient` | Background Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the overview background. |
 | `xp_background_gradient_color` | Background Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `xp_background_gradient_angle` | Background Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `xp_text_color` | Text color | color | hex or `""` | `""` | Blank: theme text color. |
-| `xp_block_background` | Background color (XP panels styling) | color | hex or `""` | `""` | The progress blocks and the four panels. Blank: no background, the panels sit flush. With a colour the blocks and panels get it (panels with padding) and the text turns light or dark to match. |
+| `xp_block_background` | Background color (XP panels styling) | color | hex or `""` | `""` | The progress blocks and the panels. Blank: no background, the panels sit flush. With a colour the blocks and panels get it (panels with padding) and the text turns light or dark to match. |
 | `xp_block_gradient` | Gradient (XP panels styling) | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the blocks background (blank: page colour). |
 | `xp_block_gradient_color` | Gradient second color (XP panels styling) | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `xp_block_gradient_angle` | Gradient angle (XP panels styling) | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |

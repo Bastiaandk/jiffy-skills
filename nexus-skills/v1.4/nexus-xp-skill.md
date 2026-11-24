@@ -5,7 +5,7 @@
 > (send only changed keys, read back after every write), which this file does not repeat.
 
 ## Section: `jiffy_xp` — "Jiffy - XP & Levels (global)"
-One global section with the global XP settings: points, levels, bonus lessons, level-up, texts and the
+One global section with the global XP settings: points, levels, bonus lessons, offer XP, level-up, texts and the
 accent color. It shows nothing itself except the level-up popup. It sits last on the product and
 categories page (last in the editor sidebar) and on the post page right after the completion popup,
 above the paywall. Students earn XP for their progress; levels turn that XP into a title.
@@ -18,6 +18,7 @@ XP = completed lessons × xp_per_lesson
    + xp_course_complete once the course is 100%
    + xp of every unlocked badge          (block setting xp in jiffy_badges)
    + points of every completed bonus lesson (xp_bonus blocks, on top of the lesson XP)
+   + points of every owned offer          (xp_offer blocks)
 ```
 
 A module is a top-level category with at least one post; posts in its subcategories count too.
@@ -41,8 +42,9 @@ Where students see it (each place has its own show/hide setting, see the other s
   completed, plus bonus points), counting down. The level-up popup follows on the product page.
 - **Rewards tab** — `jiffy_categories_rewards.xp_overview` (show/hide; always first, above the badges) plus its `xp_*` texts and
   styling (categories skill): the full overview with XP, level and bar, progress blocks (lessons,
-  modules, badges, bonus lessons, course %), and four panels: module progress, an XP breakdown donut
-  (earned XP per source in lightness steps of `bar_color`), the bonus lessons as links, and the level ladder.
+  modules, badges, bonus lessons, extra rewards, course %), and five panels: module progress, an XP breakdown donut
+  (earned XP per source in lightness steps of `bar_color`), the bonus lessons as links, the extra rewards
+  (the `xp_offer` blocks) and the level ladder.
 
 XP is not visible in the Kajabi mobile app or a branded app: those ignore the theme.
 
@@ -93,7 +95,7 @@ Two headers. The icon itself is a theme setting: `icon_xp` in Settings → Jiffy
 | Setting ID | Label | Type | Default | Notes |
 |---|---|---|---|---|
 | `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (banner pill without "Create pill" or with Button style Outline, action bar chip with Button fill None, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text colour. On a filled pill or filled action bar button the icon follows the button text instead. The icons flying in after a popup take the colour of the icon they land in. Blank: the colour of the text around it (banner text, action bar button text, Rewards text), so it always stays readable. |
-| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses five lightness steps of this colour's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
+| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses six lightness steps of this colour's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
 | `bar_gradient` | Bar gradient | select | `"none"` | `"none"` or `"linear"`. Fill only, always left to right (no angle setting). |
 | `bar_gradient_color` | Bar gradient second color | color | `""` | Blank: a clearly lighter (dark bar, 50% white) or darker (light bar, 35% black) shade. Hidden while `bar_gradient` = none. |
 | `bar_track_color` | Track color | color | `""` | The empty part of the bar, one flat colour; also the module mini bars and (softened) the track of the Rewards XP breakdown donut. Blank: `#bbbbbb`. |
@@ -125,6 +127,25 @@ the hover popover of the pill and the chip. On a level-up the icon shakes once (
 | `posts` | Post IDs | text | `""` | Comma-separated post IDs. |
 | `points` | Bonus XP per post | range 0–500 | `"25"` | On top of the normal lesson XP. |
 
+### Block: `xp_offer` — "Offer XP"
+XP for owning an offer, without a badge. Typical use: a ghost offer granted by an automation after a
+form, a live session or an assignment, so students earn XP for things outside the lessons. Checked by
+Liquid on every page (`currently_owned?`), so it needs no badge on the page and no outline cache. XP that
+came in between visits floats "+X" on the next visit, and a level-up follows on the product page.
+The Rewards tab lists the blocks under Extra rewards (`jiffy_categories_rewards.xp_show_offers`).
+
+| Setting ID | Label | Type | Default | Notes |
+|---|---|---|---|---|
+| `offer` | Offer | offer | `""` | The offer ID. A block without an offer is skipped. |
+| `points` | XP for this offer | range 0–500 | `"25"` | |
+| `name` | Name | text | `""` | Name in Extra rewards. Blank: the offer title. |
+| `hint` | How to earn it | text | `""` | Under the name until the student owns the offer. |
+| `link` | Link | action | `""` | The name links here until the student owns the offer (a form, a lesson, a checkout). |
+| `visibility` | Show in Extra rewards | pill_tabs | `"always"` | `"always"`, or `"earned"`: a surprise, left out of the list and the maximum XP until owned. The editor always shows it. |
+
+Do not combine an `xp_offer` block with an Offer badge (`jiffy_badges`) on the same offer: both count, so
+the student earns the XP twice. Use the badge when a visible badge is wanted, the block otherwise.
+
 ### Example: turn XP on with three levels
 Read the section first and send every existing block ID plus the new ones in `block_order`.
 ```json
@@ -142,10 +163,10 @@ Read the section first and send every existing block ID plus the new ones in `bl
 ## Choosing level thresholds
 In the theme editor, the **XP points** button in the Jiffy toolbar (next to Find IDs) shows what the
 course is worth with the current settings: XP per module with a running total, the course bonus,
-bonus lessons and badges, and for each level when it is reached. Thresholds at the running total
+bonus lessons, badges and offers, and for each level when it is reached. Thresholds at the running total
 of a module end make a level feel like a chapter finished. Without the editor, estimate the
 maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_complete` + badge XP
-+ bonus XP, and keep the highest level at or below it.
++ bonus XP + offer XP, and keep the highest level at or below it.
 
 ## Pitfalls
 - Off by default: nothing shows until `xp_enabled` = `"show"`.
