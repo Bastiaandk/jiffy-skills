@@ -130,7 +130,7 @@ Empty offer / ID list = never shows.
 | `confetti_action_color` | Confetti color | color | blank allowed | `""` | Blank = `primary_color`. Hidden when `confettistyle` = `"none"`. |
 | `contenttitle` | Shoutout | text | — | `"Congratulations!"` | Empty = no title. |
 | `contentname` | Add students name | checkbox | — | `"true"` | Appends the first name to the shoutout. |
-| `content` | Message | rich_text | HTML | `"Congratulate your student on achieving this mile stone."` | |
+| `content` | Message | rich_text | HTML | `"Congratulate your student on achieving this milestone."` | |
 | `text_color` | Text color | color | blank allowed | `""` | Blank = auto contrast against `background_color` (or `text_area_background`). |
 | `showimage` | Show image | checkbox | — | `"true"` | |
 | `image` | Add a badge or certificate | image_picker | 250 × 250 transparent suggested | — | Hidden when `showimage` = false. Blank = placeholder. |
@@ -145,7 +145,7 @@ Empty offer / ID list = never shows.
 | `new_tab` | Open in new tab | checkbox | — | `"false"` | |
 | `btn_background_color` | Button background color | color | blank allowed | `""` | Blank = theme button style. Outline: border + text colour. |
 | `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, from the button colour (blank: `primary_color`), fixed 135°, dims on hover. |
-| `btn_text_color` | Button text color | color | blank allowed | `""` | Used only for solid buttons with a background colour; blank = white. |
+| `btn_text_color` | Button text color | color | blank allowed | `""` | Solid buttons only. Blank: light or dark text to match the button colour. |
 | `btn_width` | Button width | pill_tabs | `"full"`, `"auto"` | `"full"` | |
 | `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | |
 | `btn_size` | Button size | pill_tabs | `"small"` (Sm), `"medium"` (Md), `"large"` (Lg) | `"small"` | |

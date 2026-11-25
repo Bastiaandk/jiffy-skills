@@ -40,9 +40,9 @@ Where students see it (each place has its own show/hide setting, see the other s
   next page (sessionStorage, 2 minutes): there the icons fly in from the middle of the screen to the
   chip or pill. Unmarking the lesson takes its XP off at once (lesson, plus a module or course it
   completed, plus bonus points), counting down. The level-up popup follows on the product page.
-- **Rewards tab** — `jiffy_categories_rewards.xp_overview` (show/hide; always first, above the badges) plus its `xp_*` texts and
+- **Rewards tab** — `jiffy_categories_rewards.xp_overview` (show/hide; above the blocks, badges above or below it) plus its `xp_*` texts and
   styling (categories skill): the full overview with XP, level and bar, progress blocks (lessons,
-  modules, badges, bonus lessons, extra rewards, course %), and five panels: module progress, an XP breakdown donut
+  modules, badges, bonus lessons, extra rewards, course %), and five dropdown panels (closed until clicked): module progress, an XP breakdown donut
   (earned XP per source in lightness steps of `bar_color`), the bonus lessons as links, the extra rewards
   (the `xp_offer` blocks) and the level ladder.
 

@@ -7,7 +7,7 @@
 ## Section: `jiffy_badges` — "Jiffy - Badges (global)"
 One global section with one block per badge. Define a badge once; it appears everywhere the section is embedded:
 - **Post page** — slide-down opened by the Badges button of "Post - Action Bar" (`post_actions.show_badges` = `"show"`).
-- **Categories page, Rewards tab** — embedded by `jiffy_categories_rewards`; its `badges_position` (top/bottom/none) and `ba_*` colours override this section there (see the categories skill).
+- **Categories page, Rewards tab** — embedded by `jiffy_categories_rewards`; its `badges_position` (top/middle/bottom/none) and `ba_*` settings override this section there (see the categories skill).
 - **Product homepage** — only through a "Badge Area Block" (`badge_area`) in a Dashboard section. The section itself sits in a hidden wrapper there.
 
 ### Top of the editor (no group)

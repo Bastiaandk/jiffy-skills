@@ -73,6 +73,7 @@ Setting labels are given in the sub-skills; trainers describe what they see ("Sm
 | `jiffy_category` | Category - Collection | category |
 | `jiffy_categories` | Categories - Collection | categories |
 | `jiffy_categories_favorites` / `_rewards` / `_downloads` | Jiffy - Favorites / Rewards / Downloads | categories |
+| `search_results` | Search Results | categories |
 | `jiffy_badges` | Jiffy - Badges (global) | badges |
 | `jiffy_xp` | Jiffy - XP & Levels (global) | xp |
 | — (top-level `settings`) | Theme settings: fonts, colors, icons, pagination | preferences |
@@ -81,7 +82,7 @@ Content blocks (Jiffy Card, Custom Code, Form, Certificate, Coaching Widget, Gro
 Top / Bottom, Jiffy - Rewards, Jiffy - Downloads and Sidebar sections are covered by the
 `blocks` sub-skill; the section's own sub-skill covers its section-level settings.
 
-`announcements`, `live_session_details`, `search_results` and `community_widget` are Kajabi-native
+`announcements`, `live_session_details` and `community_widget` are Kajabi-native
 sections, covered by Kajabi's own guidance — not by these skills.
 
 Nexus 1.4 has no `jiffy_onboarding` section. `product_section_middle` (Dashboard - Middle Section)

@@ -26,7 +26,7 @@ The block schemas are identical in every section except for the rows below. Ever
 |---|---|---|
 | Dashboard Top / Bottom | all | Reference schema; the two sections are identical. |
 | Jiffy - Rewards | card, certificate, coaching | No differences: `width` `"4"`, `background_color` `"#ffffff"`, `margin_desktop` / `margin_mobile` default 5/5/5/5. |
-| Jiffy - Downloads | `gamify_card` | `margin_desktop` / `margin_mobile`: no saved default, placeholder 5/5/5/5 (dashboard: default 5/5/5/5, placeholder 0). Blank side = 0, so a new Downloads card has no outside spacing unless you write it. |
+| Jiffy - Downloads | `gamify_card` | No differences: `margin_desktop` / `margin_mobile` default 5/5/5/5. |
 | Sidebar (global) | `gamify_card` | `width` default `"12"` (dashboard `"4"`): share of the 330px sidebar, `"12"` = full width. `background_color` default `""` (dashboard `"#ffffff"`): blank = transparent, the sidebar background shows through. Text-contrast fallback when the card background is blank: sidebar `background_color` → global `sidebar_background` (dashboard: section `background_color` → `page_background`). Gap between cards = sidebar `item_spacing`. Cards render below the navigation and are hidden while the desktop slider is collapsed. |
 
 `block_break` (Place on its own row) works in all four sections: each section loop adds a row break before and after the block. It is ignored inside a `group`.
@@ -74,10 +74,10 @@ A conditional block with no offer / no IDs renders for nobody (whatever the acti
 |---|---|---|---|---|---|
 | `show_block_desktop` | Show on desktop | pill_tabs | `"show"`, `"hide"` | `"show"` | Desktop = ≥768px. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | |
-| `margin_desktop` | Outside spacing | spacer | px | `{"top":"5","right":"5","bottom":"5","left":"5"}` (placeholder 0) | Real default (Downloads card: none, placeholder 5/5/5/5). Blank side = 0. Left+right are subtracted from the width. |
+| `margin_desktop` | Outside spacing | spacer | px | `{"top":"5","right":"5","bottom":"5","left":"5"}` (placeholder 0) | Real default. Blank side = 0. Left+right are subtracted from the width. |
 | `show_block_mobile` | Show on mobile | pill_tabs | `"show"`, `"hide"` | `"show"` | Mobile = ≤767px. |
 | `text_align_mobile` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | |
-| `margin_mobile` | Outside spacing | spacer | px | `{"top":"5","right":"5","bottom":"5","left":"5"}` (placeholder 0) | Real default (Downloads card: none, placeholder 5/5/5/5). Blank side = 0. |
+| `margin_mobile` | Outside spacing | spacer | px | `{"top":"5","right":"5","bottom":"5","left":"5"}` (placeholder 0) | Real default. Blank side = 0. |
 
 Block button colours (card, form, coaching, certificate download): `btn_background_color` blank = `accent_color` (outline style uses it as text/border colour); `btn_text_color` blank = auto light/dark against the button colour; `btn_gradient` adds a 135° gradient on solid buttons.
 
@@ -155,7 +155,7 @@ Then Display Conditions (shared) and Background (shared, but defaults `backgroun
 | Desktop Layout | `show_block_desktop`, `block_break` (Place on its own row — moved here from Card Layout), `margin_desktop` |
 | Mobile Layout | `show_block_mobile`, `margin_mobile` |
 
-No `padding_desktop`, `padding_text`, `text_align`, `text_align_mobile` or `card_textcolor`. Mobile stacking follows the section's `two_column_mobile`, like every block. Margin defaults follow the section (dashboard/Rewards: real default 5/5/5/5; Downloads and Sidebar: placeholder only, blank = 0).
+No `padding_desktop`, `padding_text`, `text_align`, `text_align_mobile` or `card_textcolor`. Mobile stacking follows the section's `two_column_mobile`, like every block. Margin defaults follow the section (dashboard/Rewards/Downloads: real default 5/5/5/5; Sidebar: placeholder only, blank = 0).
 
 ## Block: `gamify_form` — "Jiffy Form"
 A Kajabi form with optional autofill and a "wait for automations" popup.
@@ -340,7 +340,6 @@ Renders the global Jiffy - Badges section at this spot — the only way badges b
 ## Pitfalls
 - `hide_image` reads the wrong way: `true` = use the image.
 - Card defaults differ per section: dashboard/Rewards/Downloads `width` `"4"`, `background_color` `"#ffffff"`; Sidebar `"12"` and `""`. Never copy a card's values between the sidebar and another section.
-- New Downloads card: blank margins mean 0, not 5. Write `margin_desktop` / `margin_mobile` explicitly if the card needs spacing.
 - Conditional blocks with an empty offer or ID list never show (whatever the action). ID lists are comma-separated and AND.
 - Post triggers need the outline cache: they resolve in the browser after the outline has loaded the listed posts, never in the editor (the editor always shows conditional blocks with an indicator line). Never hide the outline other than with its own toggles (main skill).
 - Coaching widget without both program and offer renders nothing for students.
