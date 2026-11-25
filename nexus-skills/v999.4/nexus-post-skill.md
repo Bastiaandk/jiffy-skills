@@ -153,8 +153,8 @@ Popup after a lesson is completed. Section settings = the default popup for ever
 | `overlay_background` | Overlay background | color | colour or blank | `"rgba(220, 202, 184, 0.2)"` | Over a 20px blur. Blank = blur only. |
 | `box_background` | Box background | color | hex | `"#ffffff"` | Blank = stylesheet default. |
 | `text_color` | Text color | color | hex | `"#000000"` | Blank = stylesheet default. |
-| `button_color` | Button background color | color | hex | `"#000000"` | Blank = `#000000`. Hover is 10% darker. |
-| `button_text_color` | Button text color | color | hex | `"#ffffff"` | Blank = `#ffffff`. |
+| `button_color` | Button background color | color | hex or `""` | `""` | Blank: the theme primary color. Hover is 10% darker. |
+| `button_text_color` | Button text color | color | hex or `""` | `""` | Blank: light or dark text to match the button color. |
 | `button_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | From `button_color`, fixed 135°. A gradient button dims on hover. |
 | `button_gradient_color` | Button gradient second color | color | hex or blank | `""` | Blank = an automatic shade of the button color. Hidden while `button_gradient` = none. |
 | `button_radius` | Button border radius | range | 0–30 | `"4"` | |

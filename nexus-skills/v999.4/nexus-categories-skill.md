@@ -114,16 +114,24 @@ Card fields act on posts here: `show_duration` = video duration, `show_favorite`
 
 ---
 
+## Section: `search_results` — "Search Results"
+The search page. No blocks. Same settings as `jiffy_categories_favorites` (card, background and layout groups), without
+`show_favorites_admin` and `empty_favorites_text`, plus:
+
+| Setting ID | Label | Type | Values / range | Default | Notes |
+|---|---|---|---|---|---|
+| `paginate_by` | Paginate items by | range | 6–24 | `"10"` | |
+
 ## Section: `jiffy_categories_rewards` — "Jiffy - Rewards"
 
-Rewards tab, in a fixed order: the XP overview (when XP & Levels is on), the global badges section (`jiffy_badges`) above or below the blocks, and the row of blocks. Blocks: yes.
+Rewards tab, three frames: the global badges section (`jiffy_badges`), the XP overview (when XP & Levels is on) and the row of blocks. The XP overview always comes before the blocks; `badges_position` places the badges. The section's own Background, border and padding settings frame **only the blocks**. Around the three frames sits a fixed 10px, between them 20px. Without background, gradient, image, border or shadow the blocks frame has 0 padding by default, otherwise 10. Blocks: yes.
 
 ### Top-level settings (no group)
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `show_awards_admin` | Preview Rewards in editor | checkbox | `true`/`false` | `"false"` | Editor-only tab preview. |
-| `xp_overview` | XP overview | pill_tabs | `"show"`, `"hide"` | `"show"` | Always the first part of the tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; its texts and styling are in the XP & Levels Overview group below. |
-| `badges_position` | Badges | select | `"top"` (Above the blocks), `"bottom"` (Below the blocks), `"none"` (Do not show badges) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colours below. |
+| `xp_overview` | XP overview | pill_tabs | `"show"`, `"hide"` | `"show"` | Always above the blocks. Only visible when `jiffy_xp.xp_enabled` = `"show"`; its texts and styling are in the XP & Levels Overview group below. |
+| `badges_position` | Badges | select | `"top"` (Top: above the XP overview), `"middle"` (Middle: between the XP overview and the blocks), `"bottom"` (Bottom: below the blocks), `"none"` (Hidden) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colours below. |
 
 ### Badge Area Styling
 Hidden in the editor when `badges_position` = `"none"`.
@@ -134,14 +142,16 @@ Hidden in the editor when `badges_position` = `"none"`.
 | `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badge area (on `ba_background_color`, blank: `text_area_background`); replaces the badges section's own gradient here. |
 | `ba_text_color` | Text color | color | hex or `""` | — | Overrides badge text colour on this tab only. Blank → auto-contrast with the badge-area background. |
 | `ba_shadow` | Show shadow | checkbox | `true`/`false` | `false` | Shadow on the badge area. |
+| `ba_border_radius` | Border radius | text | px, number only | `""` | This tab only. Blank: the Jiffy Badges section. |
+| `ba_padding` | Padding | spacer | px | — | This tab only. Blank side: the Jiffy Badges section. |
 
 With `badges_position` = `"none"` the badges still render hidden, so XP & Levels can count their XP.
 
 ### Group: XP & Levels Overview
 The XP overview on the Rewards tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; points, levels and
-the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview is always the first part of the tab, above the badges:
+the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview sits above the blocks, below the badges when `badges_position` = `"top"`:
 the head (title, total, level, bar), the progress blocks, then five panels two by two — module progress and XP chart,
-bonus lessons and extra rewards, levels. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
+bonus lessons and extra rewards, levels. Every panel is a dropdown, closed until the student clicks its title. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
 takes the full width, and on mobile every panel does. Every setting below except
 `xp_overview` is hidden when `xp_overview` = `"hide"`; the texts of a hidden part are hidden too.
 
@@ -208,7 +218,7 @@ The `ba_*` override is all-or-nothing: as soon as any of the three is set, the b
 ### Desktop Layout
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `padding_desktop` | Inside spacing | spacer | px | placeholder 10/10/10/10 | Blank side → 10. |
+| `padding_desktop` | Inside spacing | spacer | px | placeholder 10/10/10/10 | Frames the blocks only. Blank side → 10, or 0 when the frame has no background, image, border or shadow. |
 | `margin_desktop` | Outside spacing | spacer | px | placeholder 10/10/10/10 | Blank side → 10. |
 
 ### Mobile Layout
@@ -229,12 +239,7 @@ Downloads tab. A row of Jiffy Cards (typically one per download), plus Jiffy Cus
 Same settings as `jiffy_categories_rewards` minus `xp_overview`, `badges_position`, the XP & Levels Overview and Badge Area Styling groups, with `show_downloads_admin` ("Preview Downloads in editor", checkbox, default `"false"`) instead of `show_awards_admin`. Groups, values, defaults and fallbacks are identical, including `border_width` `"4"`.
 
 ### Block: `gamify_card` — "Jiffy Card"
-All settings → **`nexus-blocks-skill.md`**; the other block type here is `code` (Jiffy Custom Code, same margin rule as below). Identical to the dashboard `gamify_card` except:
-
-| Setting ID | Label | Type | Values / range | Default | Notes |
-|---|---|---|---|---|---|
-| `margin_desktop` | Outside spacing | spacer | px | placeholder 5/5/5/5 | No saved default: blank side → 0. |
-| `margin_mobile` | Outside spacing | spacer | px | placeholder 5/5/5/5 | No saved default: blank side → 0. |
+All settings → **`nexus-blocks-skill.md`**; the other block type here is `code` (Jiffy Custom Code). Identical to the dashboard `gamify_card`, including `margin_desktop` / `margin_mobile` default 5/5/5/5.
 
 `block_break` works here.
 
