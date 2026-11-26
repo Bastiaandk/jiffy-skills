@@ -112,7 +112,7 @@ All four hidden unless `collection_content` = `outline` or `outline_categories`.
 | `focus_text_display` | Focus Text Display | select | `"always"` (Always visible), `"hover"` (Show on hover) | `"always"` | Also read by sliderbanner. |
 | `focus_title_font_size` | Title font size | range | 12–32 px | `"22"` | Not used (focus slider only). |
 | `focus_body_font_size` | Description font size | range | 10–20 px | `"14"` | Not used (focus slider only). |
-| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Blank = `on_image`. Hidden when `collection_type` = `lines`, `sliderbanner`. |
+| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. Blank = `on_image`. Hidden when `collection_type` = `lines`, `sliderbanner`. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | Blank = left. |
 | `show_title` | Title | pill_tabs | `"show"`, `"hide"` | `"show"` | Card titles. |
 | `show_preview_border` | Preview border | pill_tabs | `"show"`, `"hide"` | `"hide"` | Focus slider only: hidden in the editor for every style in 1.4. Not used. |

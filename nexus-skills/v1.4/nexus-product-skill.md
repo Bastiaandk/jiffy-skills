@@ -143,8 +143,8 @@ Empty offer / ID list = never shows.
 | `btn_text` | Button text | text | — | `"Click here"` | |
 | `btn_action` | Button action | action | URL | `""` | |
 | `new_tab` | Open in new tab | checkbox | — | `"false"` | |
-| `btn_background_color` | Button background color | color | blank allowed | `""` | Blank = theme button style. Outline: border + text colour. |
-| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, from the button colour (blank: `primary_color`), fixed 135°, dims on hover. |
+| `btn_background_color` | Button background color | color | blank allowed | `""` | Blank = theme `accent_color`. Outline: border + text colour. |
+| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, from the button colour (blank: `accent_color`), fixed 135°, dims on hover. |
 | `btn_text_color` | Button text color | color | blank allowed | `""` | Solid buttons only. Blank: light or dark text to match the button colour. |
 | `btn_width` | Button width | pill_tabs | `"full"`, `"auto"` | `"full"` | |
 | `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | |

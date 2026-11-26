@@ -36,7 +36,7 @@ cards. The category is always the page's own. No blocks; all settings are sectio
 ### Card Styling
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | On image/hover: gradient overlay in the card background colour. Hidden when `collection_type` = `lines`. |
+| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. On image/hover: gradient overlay in the card background colour. Hidden when `collection_type` = `lines`. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | |
 | `show_title` | Title | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | |
 | `title_font_size` | Title font size | range | 10–32 px | `"14"` | Desktop (>991px). Blank = 18. |

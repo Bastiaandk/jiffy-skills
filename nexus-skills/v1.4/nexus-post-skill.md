@@ -53,7 +53,7 @@ Two headers in the editor: "Action bar" (the bar itself) and "Button styling" (e
 | `icon_font_size` | Font size | range | 10–32 px | `"14"` | Icons and button text; button padding scales with it. |
 | `text_color` | Text color | color | hex or blank | — | Text and icons of the bar and of outlined buttons. Blank: light or dark from the bar background. |
 | `button_fill` | Button color | select | `"none"` (None), `"solid"`, `"gradient"` | `"none"` | None = outlined buttons (the classic look). Solid and Gradient fill them; the text turns light or dark to match the color. Active buttons (completed, favorite on, downloads or badges open) are filled when None, outlined when Solid or Gradient. |
-| `button_color` | Color | color | hex or `""` | `""` | Border color for None, fill for Solid and Gradient. Blank: the text color. |
+| `button_color` | Color | color | hex or `""` | `""` | Border color for None, fill for Solid and Gradient. Blank: the text color for None, the accent color for Solid and Gradient. |
 | `button_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic shade of the color. Hidden unless `button_fill` = `"gradient"`. |
 | `button_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Hidden unless `button_fill` = `"gradient"`. |
 | `button_radius` | Border radius | range | 0–30 px | `"4"` | 30 gives pill-shaped buttons. |
@@ -153,7 +153,7 @@ Popup after a lesson is completed. One popup for every lesson; there are no per-
 | `overlay_background` | Overlay background | color | colour or blank | `"rgba(220, 202, 184, 0.2)"` | Over a 20px blur. Blank = blur only. |
 | `box_background` | Box background | color | hex | `"#ffffff"` | Blank = stylesheet default. |
 | `text_color` | Text color | color | hex | `"#000000"` | Blank = stylesheet default. |
-| `button_color` | Button background color | color | hex or `""` | `""` | Blank: the theme primary color. Hover is 10% darker. |
+| `button_color` | Button background color | color | hex or `""` | `""` | Blank: the theme accent color. Hover is 10% darker. |
 | `button_text_color` | Button text color | color | hex or `""` | `""` | Blank: light or dark text to match the button color. |
 | `button_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | From `button_color`, fixed 135°. A gradient button dims on hover. |
 | `button_gradient_color` | Button gradient second color | color | hex or blank | `""` | Blank = an automatic shade of the button color. Hidden while `button_gradient` = none. |
@@ -179,7 +179,7 @@ Modal over the lesson when Kajabi shows the post as paywalled (paywall enabled i
 |---|---|---|---|---|---|
 | `show_purchase_cta` | Show purchase CTA | checkbox | — | `"true"` | Opens Kajabi's checkout popup for the paywall offer. |
 | `purchase_cta_text` | Purchase CTA text | text | — | `"Purchase"` | |
-| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `primary_color`. Outline/subtle use it as text/border colour. |
+| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `accent_color`. Outline/subtle use it as text/border colour. |
 | `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only (hidden for Outline and Subtle), fixed 135°, dims on hover. Blank second colour: an automatic shade. |
 | `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button colour. |
 | `btn_width` | Button width | pill_tabs | `"full"` (Full), `"auto"` (Auto) | `"full"` | |
@@ -231,7 +231,7 @@ Extra button inside the modal, separate from the purchase button.
 | `btn_text` | Text | text | — | `"Call To Action"` | |
 | `btn_action` | Button action | action | URL | `""` | |
 | `btn_new_tab` | Open in new tab | checkbox | — | `""` | `true` opens in a new tab. |
-| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `primary_color`. |
+| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `accent_color`. |
 | `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, fixed 135°, dims on hover. |
 | `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button colour. |
 | `btn_width` | Button width | pill_tabs | `"full"` (Full), `"auto"` (Auto) | `"full"` | |
