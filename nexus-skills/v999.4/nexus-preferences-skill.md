@@ -42,8 +42,8 @@ Desktop and mobile sizes share labels in the editor (under "Desktop font sizes" 
 ## Settings - Colors & Background
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `primary_color` | Primary | color | hex, never blank | `"#2e91fc"` | Borders, progress bars and progress circle, lesson video player, card video player when the card has no video colour, paywall button and paywall CTA buttons, `.btn-primary`, confetti and chatbot fallback. Used in SCSS `lighten()`/`darken()`. |
-| `accent_color` | Accent | color | hex, never blank | `"#2e91fc"` | Links (and hover), active breadcrumb, active tab underline, default button colour of content blocks (dashboard/post blocks without own button colour), form buttons, live-session CTA and chatbot accent fallback. Used in SCSS `darken()`. |
+| `primary_color` | Primary | color | hex, never blank | `"#2e91fc"` | Borders, progress bars and progress circle, lesson video player, card video player when the card has no video colour, `.btn-primary`, confetti and chatbot fallback. Used in SCSS `lighten()`/`darken()`. |
+| `accent_color` | Accent | color | hex, never blank | `"#2e91fc"` | Links (and hover), active breadcrumb, active tab underline, default button colour of content blocks (dashboard/post blocks without own button colour), form buttons, paywall and popup buttons (confetti, completion), filled Action Bar buttons, live-session CTA and chatbot accent fallback. Used in SCSS `darken()`. |
 | `text_light` | Text light | color | hex | `"#fff"` | Automatic text colour on dark backgrounds (sections, cards, buttons without own text colour). |
 | `text_dark` | Text dark | color | hex | `"#30373d"` | Automatic text colour on light backgrounds. |
 | `page_background` | Page background | color | hex or `""` | `""` | Blank → `#fff`. Also the fallback background for cards and sections without own background colour. |
@@ -142,7 +142,7 @@ Prev/next buttons on the announcements page, in outline-type Dashboard collectio
 ## Pitfalls
 - `jiffylicense` is never part of a payload — not even to "keep" the current value.
 - No `_defaults` exist for these keys; an absent key is the schema default, not "empty".
-- `primary_color` / `accent_color` are swapped in trainers' heads: "link/button colour" is **Accent**; "progress bar/paywall button" is **Primary**. Both must stay valid hex — a blank or `rgba()` value breaks the SCSS and the whole stylesheet.
+- `primary_color` / `accent_color` are swapped in trainers' heads: "link/button colour" is **Accent**; "progress bar" is **Primary**. Both must stay valid hex — a blank or `rgba()` value breaks the SCSS and the whole stylesheet.
 - Font values are Google Fonts family names exactly as Google lists them (`"Playfair Display"`); bold weights other than 700 are synthesised by the browser.
 - Font sizes and radius are bare number strings (`"24"`), no `px`.
 - Icon selects take the class value (`"fas fa-bars"`), not the label ("Bars"); a `*_custom` field does nothing unless its select is `"custom"`.

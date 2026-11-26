@@ -37,7 +37,7 @@ The Banner Layout (`banner_*`), Focus Card Settings (`*focus*`) and Preview Card
 
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Blank → `on_image`. Hidden when `collection_type` = `lines`. |
+| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. Blank → `on_image`. Hidden when `collection_type` = `lines`. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | Blank → left. |
 | `show_title` | Title | pill_tabs | `"show"`, `"hide"` | `"show"` | |
 | `title_font_size` | Title font size | range | 10–32 px | `"14"` | Desktop. Blank → 18. |

@@ -109,7 +109,7 @@ All four hidden unless `collection_content` = `outline` (styles the category tit
 | `focus_text_display` | Focus Text Display | select | `"always"` (Always visible), `"hover"` (Show on hover) | `"always"` | Also read by sliderbanner. |
 | `focus_title_font_size` | Title font size | range | 12–32 px | `"22"` | Focus card. Blank = 20. |
 | `focus_body_font_size` | Description font size | range | 10–20 px | `"14"` | Focus card. Blank = 15. |
-| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Blank = `on_image`. Hidden when `collection_type` = `lines`, `sliderfocus`, `sliderbanner`. |
+| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. Blank = `on_image`. Hidden when `collection_type` = `lines`, `sliderfocus`, `sliderbanner`. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | Blank = left. |
 | `show_title` | Title | pill_tabs | `"show"`, `"hide"` | `"show"` | Card titles (preview cards on sliderfocus). |
 | `show_preview_border` | Preview border | pill_tabs | `"show"`, `"hide"` | `"hide"` | sliderfocus only (hidden unless `collection_type` = `sliderfocus`): small preview cards. |
