@@ -55,15 +55,16 @@ Ungrouped (top of the block):
 |---|---|---|---|---|---|
 | `image_yes_show` | Preview in admin as | pill_tabs | `"false"` (Locked), `"true"` (Unlocked) | `"false"` | Editor only. In the editor real conditions are ignored; this pill decides the state shown. No effect for students. |
 | `content` | Label | text | — | `"Label"` | Text under the badge. Empty: no label. |
-| `xp` | XP when unlocked | range | 0–500 | `"25"` | XP the student earns once this badge is unlocked, any trigger. Only used when `jiffy_xp.xp_enabled` = `"show"` (see the xp skill). |
+| `xp` | XP when unlocked | range | 0–500 | `"0"` | Extra XP the student earns once this badge is unlocked, on top of the lesson XP. Only used when `jiffy_xp.xp_enabled` = `"show"` (see the xp skill). Hidden and ignored when `visibility_trigger` = `"level"`: a level badge never gives XP. |
 
 **Display Conditions**
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `visibility_trigger` | Trigger | select | `"offer"` (Offer), `"category"` (Category completed), `"post"` (Post completed) | `"offer"` | Blank is treated as `"offer"`. |
-| `visibility_offer` | Select offer | offer | numeric offer ID | `""` | Unlocks when the student currently owns the offer (typically a free "ghost" offer granted by an automation). Hidden when `visibility_trigger` = `"category"` or `"post"`. |
-| `visibility_categories` | Category IDs | text | comma-separated category IDs | `""` | All listed categories must be complete. Evaluated server-side. Hidden when `visibility_trigger` = `"offer"` or `"post"`. |
-| `visibility_posts` | Post IDs | text | comma-separated post IDs | `""` | All listed posts must be completed. Evaluated in the browser. Hidden when `visibility_trigger` = `"offer"` or `"category"`. |
+| `visibility_trigger` | Trigger | select | `"offer"` (Offer), `"category"` (Category completed), `"post"` (Post completed), `"level"` (Level reached) | `"offer"` | Blank is treated as `"offer"`. |
+| `visibility_offer` | Select offer | offer | numeric offer ID | `""` | Unlocks when the student currently owns the offer (typically a free "ghost" offer granted by an automation). Hidden when `visibility_trigger` = `"category"`, `"post"` or `"level"`. |
+| `visibility_categories` | Category IDs | text | comma-separated category IDs | `""` | All listed categories must be complete. Evaluated server-side. Hidden when `visibility_trigger` = `"offer"`, `"post"` or `"level"`. |
+| `visibility_posts` | Post IDs | text | comma-separated post IDs | `""` | All listed posts must be completed. Evaluated in the browser. Hidden when `visibility_trigger` = `"offer"`, `"category"` or `"level"`. |
+| `visibility_level` | Level | range | 1–10 | `"2"` | Unlocks from this level of `jiffy_xp` on (1 = the start level, numbered as on the Rewards tab). Evaluated in the browser by XP & Levels; with XP & Levels off the badge stays locked. Hidden unless `visibility_trigger` = `"level"`. |
 
 **Badge Locked**
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -99,14 +100,15 @@ Read the section first, then send every existing block ID plus the new one in `b
 ```
 
 ## Pitfalls
-- With XP & Levels on, every badge is worth 25 XP unless `xp` says otherwise; set `xp` to `"0"` for a badge that should not count.
+- A badge gives no XP unless `xp` is set (default `"0"`); badge XP is a bonus on top of the lessons the trigger already rewards. A `"level"` badge never gives XP.
+- A `"level"` badge needs a level that exists: with 4 levels, `visibility_level` = `"6"` never unlocks.
 - `image_no_show` is inverted: `"true"` = **Hide** while locked, `"false"` = Show.
 - `visibility_offer` must be the numeric offer ID (from `list_offers`), not the offer name. A non-numeric or empty value never unlocks.
 - ID lists are AND: every listed category/post must be complete. Use one badge per milestone for "any of". An empty list never unlocks. Separate IDs with commas only.
 - Category IDs match only top-level categories and their direct subcategories within this product. A deeper sub-subcategory or a category from another product is never found, so the badge never unlocks.
 - A category with 0 posts counts as complete; the badge unlocks immediately.
 - A scheduled (drip) or locked category, or one containing such posts, cannot be completed by the student, so the badge stays locked until it is released.
-- The post trigger is resolved in the browser from the `nexus-data-v1-*` sessionStorage cache that the sidebar outline fills. Until the listed posts are in the cache the badge shows locked (or stays hidden with `image_no_show` = `"true"`). Posts outside this product's outline never resolve.
+- The post trigger is resolved in the browser from the browser cache of the course that the sidebar outline fills (kept per student for a day, refreshed in the background). Until the listed posts are in the cache the badge shows locked (or stays hidden with `image_no_show` = `"true"`). Posts outside this product's outline never resolve.
 - The editor never shows real unlock state; use `image_yes_show` to preview. Test unlocks as a student.
 - Offer badges relock if the offer is revoked (`currently_owned` is checked on every page load).
 - `kgbadge_trigger` is a dead legacy key from older versions. Do not write it; use `visibility_trigger`.

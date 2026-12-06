@@ -134,6 +134,11 @@ Prev/next buttons on the announcements page, in outline-type Dashboard collectio
 | `pagination_btn_size` | Button size | pill_tabs | `small` (Sm), `medium` (Md), `large` (Lg) | `"small"` | |
 | `pagination_btn_radius` | Border radius | range | 0–50 px | `"4"` | |
 
+## Jiffy - Collections
+| Setting ID | Label | Type | Values / range | Default | Notes |
+|---|---|---|---|---|---|
+| `collection_loading_text` | Lessons loading text | text | — | `"Lessons are loading…"` | Header "Loading text". Shown in every collection (dashboard, category page, search, favorites, outline rows) while its lessons load. Quotes and backslashes are dropped. |
+
 ## Jiffy - Live Rooms
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|

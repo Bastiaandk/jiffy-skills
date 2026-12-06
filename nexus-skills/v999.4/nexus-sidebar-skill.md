@@ -7,7 +7,7 @@
 ## Section: `product_outline` — "Sidebar (global)"
 Left navigation on every course page (product, post, category, categories, search, announcements, comment, live session). One shared section: a change is live everywhere at once. Blocks: yes — filters and external links render inside the navigation (in block order), cards render below it.
 
-**Hard rule — the outline markup must stay in the page.** `sidebar_slider: "hide"` and `show_outline: "hide"` are CSS-only: the outline HTML and its `data-cat-url` containers remain, and they fill the `nexus-data-v1-*` cache that collections, badges and card post-triggers read. Hide the sidebar or outline only with these two toggles — never suggest custom CSS/code that removes them.
+**Hard rule — the outline markup must stay in the page.** `sidebar_slider: "hide"` and `show_outline: "hide"` are CSS-only: the outline HTML and its `data-cat-url` containers remain, and they fill the course cache that collections, badges and card post-triggers read. Hide the sidebar or outline only with these two toggles — never suggest custom CSS/code that removes them.
 
 **Layout modes**
 - Desktop `slider` (≥992px): fixed overlay, 330px open, collapses to a 36px icon rail (`html.sidebar-collapsed`). Opens on hover (100ms) or click on the rail, closes on mouse-leave, the toggle bar or a click outside. Open/closed state persists per browser. Cards and item titles are hidden while collapsed.
@@ -71,7 +71,8 @@ All `"show"` (Show) / `"hide"` (Hide) unless noted; all hidden in the editor whe
 ### Outline Settings
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `show_category_arrow` | Add redirect arrow to category title | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"hide"` | Adds an arrow linking to the category page; the title itself only expands/collapses. Paywalled categories link via the title instead. |
+| `outline_lessons` | Lessons in outline | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | Hide: no lesson rows in the sidebar. A module without submodules and every submodule link to their page; a module with submodules still expands to show them. The current module (and submodule) is shown bold. Collections and badges keep working (the outline data stays in the page). For courses with very large modules. |
+| `show_category_arrow` | Add redirect arrow to category title | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"hide"` | Adds an arrow linking to the category page; the title itself only expands/collapses. Paywalled categories link via the title instead. Hidden when `outline_lessons` is `"hide"`. |
 
 ### Community Settings
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -119,7 +120,7 @@ Item inside the "Filters" dropdown. Renders only when `show_filter` = `"show"`.
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `filtertext` | Text in navigation | text | — | `"Nexus"` | |
-| `filtertexton` | Search on | text | search term, e.g. a hashtag | `"#nexus"` | Links to the product search for this term; trainers tag posts with the hashtag. |
+| `filtertexton` | Search on | text | search term, e.g. a hashtag | `"#nexus"` | Links to the product search for this term; trainers tag posts with the hashtag. Kajabi search ignores the `#`: `#nexus` also finds posts with the plain word "nexus", so pick a tag that is not a common word. |
 
 ### Block: `gamify_link` — "External Link"
 Rendered per `show_external`: inside the dropdown (`"show"`), as top-level items (`"inline"`), or not at all (`"hide"`).

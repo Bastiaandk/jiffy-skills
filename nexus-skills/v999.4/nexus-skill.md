@@ -159,6 +159,10 @@ render.
   means accepted, not correct.
 - **Category and post IDs** come from `get_course` (modules and lessons). A list of IDs in a
   trigger means **all** listed items must be completed. An empty list never unlocks.
+- **Post IDs are written as `categoryId/postId`** (the format the ID finder copies; the category is
+  the module or submodule that holds the lesson, from `get_course`). Every post ID field also accepts
+  a plain post ID, but in a Highlights collection a plain ID is only found once the background
+  loading has reached its category; `categoryId/postId` loads just that lesson.
 - **Never** write, clear or include the license key `jiffylicense`. A wrong or empty key locks the
   course for students.
 - **Never hide the sidebar or outline other than with their own toggles** (`sidebar_slider`,

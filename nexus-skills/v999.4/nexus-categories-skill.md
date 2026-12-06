@@ -126,28 +126,7 @@ The search page. No blocks. Same settings as `jiffy_categories_favorites` (card,
 
 Rewards tab, three frames: the global badges section (`jiffy_badges`), the XP overview (when XP & Levels is on) and the row of blocks. The XP overview always comes before the blocks; `badges_position` places the badges. The section's own Background, border and padding settings frame **only the blocks**. Around the three frames sits a fixed 10px, between them 20px. Without background, gradient, image, border or shadow the blocks frame has 0 padding by default, otherwise 10. Blocks: yes.
 
-### Top-level settings (no group)
-| Setting ID | Label | Type | Values / range | Default | Notes |
-|---|---|---|---|---|---|
-| `show_awards_admin` | Preview Rewards in editor | checkbox | `true`/`false` | `"false"` | Editor-only tab preview. |
-| `xp_overview` | XP overview | pill_tabs | `"show"`, `"hide"` | `"show"` | Always above the blocks. Only visible when `jiffy_xp.xp_enabled` = `"show"`; its texts and styling are in the XP & Levels Overview group below. |
-| `badges_position` | Badges | select | `"top"` (Top: above the XP overview), `"middle"` (Middle: between the XP overview and the blocks), `"bottom"` (Bottom: below the blocks), `"none"` (Hidden) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colours below. |
-
-### Badge Area Styling
-Hidden in the editor when `badges_position` = `"none"`.
-
-| Setting ID | Label | Type | Values / range | Default | Notes |
-|---|---|---|---|---|---|
-| `ba_background_color` | Background color | color | hex or `""` | — | Overrides the badges section background on this tab only. |
-| `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badge area (on `ba_background_color`, blank: `text_area_background`); replaces the badges section's own gradient here. |
-| `ba_text_color` | Text color | color | hex or `""` | — | Overrides badge text colour on this tab only. Blank → auto-contrast with the badge-area background. |
-| `ba_shadow` | Show shadow | checkbox | `true`/`false` | `false` | Shadow on the badge area. |
-| `ba_border_radius` | Border radius | text | px, number only | `""` | This tab only. Blank: the Jiffy Badges section. |
-| `ba_padding` | Padding | spacer | px | — | This tab only. Blank side: the Jiffy Badges section. |
-
-With `badges_position` = `"none"` the badges still render hidden, so XP & Levels can count their XP.
-
-### Group: XP & Levels Overview
+### Group: XP & Level Styling
 The XP overview on the Rewards tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; points, levels and
 the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview sits above the blocks, below the badges when `badges_position` = `"top"`:
 the head (title, total, level, bar), the progress blocks, then five panels two by two — module progress and XP chart,
@@ -192,16 +171,29 @@ takes the full width, and on mobile every panel does. Every setting below except
 
 The `ba_*` override is all-or-nothing: as soon as any of the three is set, the badge area gets a forced background — `ba_background_color`, or theme `text_area_background` when that one is blank. With all three empty/off, the badges section keeps its own colours. An own colour or gradient here replaces the badges section's own gradient on this tab.
 
-### Section Settings
+### Group: Badge Area Styling
+Hidden in the editor when `badges_position` = `"none"`.
+
+| Setting ID | Label | Type | Values / range | Default | Notes |
+|---|---|---|---|---|---|
+| `ba_background_color` | Background color | color | hex or `""` | — | Overrides the badges section background on this tab only. |
+| `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badge area (on `ba_background_color`, blank: `text_area_background`); replaces the badges section's own gradient here. |
+| `ba_text_color` | Text color | color | hex or `""` | — | Overrides badge text colour on this tab only. Blank → auto-contrast with the badge-area background. |
+| `ba_shadow` | Show shadow | checkbox | `true`/`false` | `false` | Shadow on the badge area. |
+| `ba_border_radius` | Border radius | text | px, number only | `""` | This tab only. Blank: the Jiffy Badges section. |
+| `ba_padding` | Padding | spacer | px | — | This tab only. Blank side: the Jiffy Badges section. |
+
+With `badges_position` = `"none"` the badges still render hidden, so XP & Levels can count their XP.
+
+### Group: Bonus & Certificate Styling
+The frame around the blocks (bonuses, certificate). Hidden when `bonus_area` = `"hide"`. Headers Layout, Background, Border and shadow, Spacing.
+
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `vertical` | Vertical alignment | select | `"start"` (Top), `"center"` (Center), `"end"` (Bottom) | `"start"` | Ignored when `equal_height` is on. |
 | `horizontal` | Horizontal alignment | select | `"start"` (Left), `"center"` (Center), `"end"` (Right), `"between"` (Space Between), `"around"` (Space Around) | `"start"` | |
 | `equal_height` | Equal height blocks | checkbox | `true`/`false` | `"false"` | Stretches blocks in a row to equal height. |
-
-### Background
-| Setting ID | Label | Type | Values / range | Default | Notes |
-|---|---|---|---|---|---|
+| `two_column_mobile` | Mobile view | pill_tabs | `"columns"` (Columns), `"cascade"` (Cascade) | `"cascade"` | ≤767px. Cascade stacks blocks; Columns keeps block widths side by side. |
 | `showbgimage` | Show background image | checkbox | `true`/`false` | `"false"` | |
 | `bgimage` | Background image | image_picker | — | `""` | Hidden when `showbgimage` = false. |
 | `bgimage_blur` | Background image blur | range | 0–20 px | `"0"` | Hidden when `showbgimage` = false. |
@@ -209,23 +201,30 @@ The `ba_*` override is all-or-nothing: as soon as any of the three is set, the b
 | `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the section background (own colour, else the page colour). Hidden and inactive while `showbgimage` is on: the image wins. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
-| `shadow` | Add shadow to section | checkbox | `true`/`false` | `"false"` | |
+| `shadow` | Add shadow | checkbox | `true`/`false` | `"false"` | |
 | `border_type` | Border type | select | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"double"`, `"ridge"` | `"none"` | |
 | `border_width` | Border width | range | 0–50 px | `"4"` | Blank → no border. |
 | `border_color` | Border color | color | hex or `""` | `""` | Blank → black. |
 | `border_radius` | Border radius | range | 0–100 px | `"4"` | Blank → 0. |
-
-### Desktop Layout
-| Setting ID | Label | Type | Values / range | Default | Notes |
-|---|---|---|---|---|---|
 | `padding_desktop` | Inside spacing | spacer | px | placeholder 10/10/10/10 | Frames the blocks only. Blank side → 10, or 0 when the frame has no background, image, border or shadow. |
-| `margin_desktop` | Outside spacing | spacer | px | placeholder 10/10/10/10 | Blank side → 10. |
 
-### Mobile Layout
+### Section settings (no group)
+In this order: Preview, Badge Area, XP & Level Area, Bonus Area.
+
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `two_column_mobile` | Mobile view | pill_tabs | `"columns"` (Columns), `"cascade"` (Cascade) | `"cascade"` | ≤767px. Cascade stacks blocks; Columns keeps block widths side by side. |
-| `margin_mobile` | Outside spacing | spacer | px | placeholder 10/10/10/10 | ≤767px. Blank side → 10. |
+| `show_awards_admin` | Preview Rewards in editor | checkbox | `true`/`false` | `"false"` | Editor-only tab preview. |
+| `badges_position` | Badge Area | select | `"top"` (Top: above the XP overview), `"middle"` (Middle: between the XP overview and the blocks), `"bottom"` (Bottom: below the blocks), `"none"` (Hidden) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colours below. |
+| `xp_overview` | XP & Level Area | pill_tabs | `"show"`, `"hide"` | `"show"` | Always above the blocks. Only visible when `jiffy_xp.xp_enabled` = `"show"`; its texts and styling are in the XP & Levels Overview group below. |
+| `bonus_area` | Bonus Area | pill_tabs | `"show"`, `"hide"` | `"show"` | Hide: the blocks and their frame are not shown; the Bonus & Certificate Styling group hides too. |
+
+### Group: Rewards Spacing
+Outside spacing of the whole tab: header "Outside spacing" with `margin_desktop` (label Desktop) and `margin_mobile` (label Mobile).
+
+| Setting ID | Label | Type | Values / range | Default | Notes |
+|---|---|---|---|---|---|
+| `margin_desktop` | Desktop | spacer | px | placeholder 10/10/10/10 | Blank side → 10. |
+| `margin_mobile` | Mobile | spacer | px | placeholder 10/10/10/10 | ≤767px. Blank side → 10. |
 
 ### Blocks
 `gamify_card` ("Jiffy Card"), `code` ("Jiffy Custom Code"), `gamify_certificate` ("Jiffy Certificate") and `coaching_scheduling_widget` ("Coaching Scheduling Widget") → **`nexus-blocks-skill.md`**. Their schemas are identical to the dashboard blocks, including `width` `"4"`, `background_color` `"#ffffff"` and `margin_desktop`/`margin_mobile` default 5/5/5/5. `block_break` (Place on its own row) works here. No Group, Form or Badge Area blocks.
@@ -236,7 +235,7 @@ The `ba_*` override is all-or-nothing: as soon as any of the three is set, the b
 
 Downloads tab. A row of Jiffy Cards (typically one per download), plus Jiffy Custom Code blocks. Blocks: yes. No badges.
 
-Same settings as `jiffy_categories_rewards` minus `xp_overview`, `badges_position`, the XP & Levels Overview and Badge Area Styling groups, with `show_downloads_admin` ("Preview Downloads in editor", checkbox, default `"false"`) instead of `show_awards_admin`. Groups, values, defaults and fallbacks are identical, including `border_width` `"4"`.
+The settings of the Bonus & Certificate Styling group of `jiffy_categories_rewards` (without `bonus_area`) plus `margin_desktop` / `margin_mobile`, in the groups Section Settings, Background, Desktop Layout and Mobile Layout; here they frame the whole section. With `show_downloads_admin` ("Preview Downloads in editor", checkbox, default `"false"`) instead of `show_awards_admin`. Groups, values, defaults and fallbacks are identical, including `border_width` `"4"`.
 
 ### Block: `gamify_card` — "Jiffy Card"
 All settings → **`nexus-blocks-skill.md`**; the other block type here is `code` (Jiffy Custom Code). Identical to the dashboard `gamify_card`, including `margin_desktop` / `margin_mobile` default 5/5/5/5.
