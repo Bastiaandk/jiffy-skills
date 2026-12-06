@@ -16,7 +16,7 @@ course and is never lost:
 XP = completed lessons × xp_per_lesson
    + completed modules × xp_per_module
    + xp_course_complete once the course is 100%
-   + xp of every unlocked badge          (block setting xp in jiffy_badges)
+   + xp of every unlocked badge          (block setting xp in jiffy_badges, default 0; never for a level badge)
    + points of every completed bonus lesson (xp_bonus blocks, on top of the lesson XP)
    + points of every owned offer          (xp_offer blocks)
 ```
@@ -145,6 +145,7 @@ The Rewards tab lists the blocks under Extra rewards (`jiffy_categories_rewards.
 
 Do not combine an `xp_offer` block with an Offer badge (`jiffy_badges`) on the same offer: both count, so
 the student earns the XP twice. Use the badge when a visible badge is wanted, the block otherwise.
+A badge can also unlock at a level (`visibility_trigger` = `"level"` in `jiffy_badges`); such a badge gives no XP.
 
 ### Example: turn XP on with three levels
 Read the section first and send every existing block ID plus the new ones in `block_order`.
