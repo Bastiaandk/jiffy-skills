@@ -22,6 +22,9 @@ XP = completed lessons × xp_per_lesson
 ```
 
 A module is a top-level category with at least one post; posts in its subcategories count too.
+Categories and lessons in `xp_exclude_categories` / `xp_exclude_posts` are left out of the first three
+lines: they give no lesson XP, an excluded module is no module, and neither is needed for the module or
+course XP.
 
 Where students see it (each place has its own show/hide setting, see the other skills):
 - **Product homepage** — `product_welcome.showprogress` = `"xp"`: a compact XP pill in the banner (instead of the percentage line);
@@ -60,6 +63,8 @@ XP is not visible in the Kajabi mobile app or a branded app: those ignore the th
 | `xp_per_lesson` | XP per completed lesson | range | 0–100 | `"10"` | |
 | `xp_per_module` | XP per completed module | range | 0–500 | `"50"` | |
 | `xp_course_complete` | XP for completing the course | range | 0–1000 | `"200"` | |
+| `xp_exclude_categories` | Exclude categories from XP | text | comma-separated category IDs | `""` | Under the header "Exclude from XP". A top-level category (module) leaves the XP entirely: no lesson XP, no module XP, not needed for the course XP. A subcategory takes only its own lessons out of its module. Evaluated server-side. |
+| `xp_exclude_posts` | Exclude lessons from XP | text | comma-separated post IDs (`categoryId/postId` also accepted) | `""` | Excluded lessons give no lesson XP and are not needed for their module or the course. Evaluated in the browser from the sidebar outline cache, like bonus lessons. A bonus lesson that is also excluded keeps only its bonus XP. |
 
 ### Animations
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -166,7 +171,7 @@ In the theme editor, the **XP points** button in the Jiffy toolbar (next to Find
 course is worth with the current settings: XP per module with a running total, the course bonus,
 bonus lessons, badges and offers, and for each level when it is reached. Thresholds at the running total
 of a module end make a level feel like a chapter finished. Without the editor, estimate the
-maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_complete` + badge XP
+maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_complete` + badge XP (all without the excluded categories and lessons)
 + bonus XP + offer XP, and keep the highest level at or below it.
 
 ## Pitfalls
@@ -178,3 +183,8 @@ maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_
   they can take a few seconds to count; the last total the student saw is shown meanwhile.
 - `min_xp` above the course maximum makes that level unreachable; the XP points overview flags it.
 - Badge XP is set per badge in `jiffy_badges` (`xp`), not here.
+- Use `xp_exclude_categories` for a "Start here", resources or live-replay module that students never
+  finish; otherwise nobody earns the course XP. Excluding a category is exact at once; an excluded lesson
+  counts as completed (no XP) until the outline cache has found it, so the total never runs ahead.
+- On an excluded lesson the completion popup shows no XP block (unless it is a bonus lesson: then only
+  the bonus XP).
