@@ -179,6 +179,7 @@ maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_
 - A Kajabi quiz completes the lesson even with a failing score, so it earns lesson XP too.
 - A module with 0 posts earns nothing; a locked or scheduled module can only be completed once released.
 - Unmarking a lesson lowers the XP again; replaying a completed lesson earns nothing.
+- On a very large course (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage) the cache holds only the modules the student has opened: bonus lessons, excluded lessons and post-triggered badges may not resolve there, and the XP total can be off. Avoid them on such a course; lesson, module and course XP come from Liquid and stay right.
 - Bonus lessons and post-triggered badges are read from the sidebar outline cache. On a fresh session
   they can take a few seconds to count; the last total the student saw is shown meanwhile.
 - `min_xp` above the course maximum makes that level unreachable; the XP points overview flags it.

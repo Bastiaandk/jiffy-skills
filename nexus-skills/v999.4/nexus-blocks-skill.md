@@ -342,6 +342,7 @@ Renders the global Jiffy - Badges section at this spot — the only way badges b
 - Card defaults differ per section: dashboard/Rewards/Downloads `width` `"4"`, `background_color` `"#ffffff"`; Sidebar `"12"` and `""`. Never copy a card's values between the sidebar and another section.
 - Conditional blocks with an empty offer or ID list never show (whatever the action). ID lists are comma-separated and AND.
 - Post triggers need the outline cache: they resolve in the browser after the outline has loaded the listed posts, never in the editor (the editor always shows conditional blocks with an indicator line). Never hide the outline other than with its own toggles (main skill).
+- On a very large course (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage) the cache holds only the modules the student has opened: a lesson-based trigger there may never resolve, or fall back to locked. Use a module (category) or offer trigger on such a course.
 - Coaching widget without both program and offer renders nothing for students.
 - `block_break` inside a group is ignored; set it on top-level blocks only.
 - `group` and `badge_area` exist only in the dashboard sections; `gamify_form` too. Rewards has no Group, Form or Badge Area; Downloads and Sidebar take only `gamify_card` and `code`.

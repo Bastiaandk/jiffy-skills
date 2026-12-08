@@ -109,6 +109,7 @@ Read the section first, then send every existing block ID plus the new one in `b
 - A category with 0 posts counts as complete; the badge unlocks immediately.
 - A scheduled (drip) or locked category, or one containing such posts, cannot be completed by the student, so the badge stays locked until it is released.
 - The post trigger is resolved in the browser from the browser cache of the course that the sidebar outline fills (kept per student for a day, refreshed in the background). Until the listed posts are in the cache the badge shows locked (or stays hidden with `image_no_show` = `"true"`). Posts outside this product's outline never resolve.
+- On a very large course (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage) the cache holds only the modules the student has opened: a post-triggered badge there may never resolve, or fall back to locked. Use a module (category) or offer trigger on such a course. A badge that was earned can show locked again on another device.
 - The editor never shows real unlock state; use `image_yes_show` to preview. Test unlocks as a student.
 - Offer badges relock if the offer is revoked (`currently_owned` is checked on every page load).
 - `kgbadge_trigger` is a dead legacy key from older versions. Do not write it; use `visibility_trigger`.

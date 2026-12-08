@@ -204,6 +204,9 @@ Send the complete `block_order` (existing IDs from `get_theme_content` plus the 
 ```
 
 ## Pitfalls
+- **Highlights show open lessons only.** A lesson in a locked or scheduled (drip) module is left out, for hashtags and for `categoryId/postId`, until its module opens; a collection with only such lessons hides entirely. Hashtag lessons appear in outline order (inside a module the student has not loaded yet on a very large course: search order). A hashtag added to a lesson can take a day to show for students who already loaded that hashtag.
+- **Locked modules in `outline`** show at most `max_posts` locked cards, or 50 when `max_posts` is `"0"`.
+- **Very large courses** (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage): only the modules the student has opened are in the cache. `favorites`, `replay` and `continue_watching` then show what was opened on this device, a `visibility_posts` condition may never resolve, and plain post IDs in `lesson_ids` are not found. Write `lesson_ids` as `categoryId/postId` and trigger conditions on a category or an offer.
 - **One `outline` collection per page.** A second `outline` block renders nothing live (only a red warning in the editor). `outline_categories` has no such limit. To show lessons from specific modules, use `category`.
 - `show_finished` only applies where the editor shows it; on `replay`, `continue_watching`, `demo` and `favorites` a saved value is ignored.
 - **Filter fields are content-specific.** `hashtags`/`lesson_ids` are ignored outside `highlights`, `category_id` outside `category`. The `hashtags` default `"#hashtag1, #hashtag2"` matches nothing real — replace or clear it for highlights.
