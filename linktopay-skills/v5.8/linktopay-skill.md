@@ -110,10 +110,29 @@ and `upsellimage`; `edit_upsell` shows the upsell lines in the editor only.
 - Both blocks are optional and hidden by default in the template. Unhide one only when the
   creator sells an upsell.
 
+### Assistant access: `ltp-usid`
+
+Top-level setting, per checkout page. In the editor: group **Linktopay Overwrite**, field
+**Enter code** (the course calls it "Linktopay override › Second account ID"). Default: empty.
+
+- The Linktopay account is linked to the **main user** of the Kajabi account. The Linktopay Editor
+  opens the account of whoever is logged in. An assistant with their own Kajabi login (two-step
+  verification on) therefore sees no products, or an empty account.
+- The fix is the main user's Kajabi user ID in this field. The editor then opens the main user's
+  account for everyone who works on the page. It only works for people who can already log in to
+  that Kajabi account.
+- **Empty** = the logged-in user's own account (the normal case). **A value** = set on purpose so
+  assistants can work in the editor. Both are fine; do not report a value as a problem.
+- **Write it only when the user asks** and gives the code (the "Find your user ID" tool from the
+  course lesson "Give your assistant access" shows it), or asks to copy it from another checkout
+  page on the same site. Never guess it.
+- **Never clear or change an existing value** without asking: assistants lose access to the
+  editor, and a wrong ID opens another account.
+- Relevant when the user reports that the Linktopay Editor is empty or shows the wrong products
+  for an assistant: check this field on that page.
+
 ### Never write
 
-- `ltp-usid` (top-level setting "Linktopay Overwrite"): a support override of the user ID. It
-  must stay empty on customer pages. A wrong value opens another account's products.
 - `ai_guide`, `ai_guide_lock`: they point to this file.
 
 ## 5. The Linktopay Editor (creator does this; you explain)
