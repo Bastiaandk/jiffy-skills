@@ -51,9 +51,9 @@ Setting labels are given in the sub-skills; trainers describe what they see ("Sm
 |---|---|
 | Product homepage | `header`, `product_outline`, `product_welcome`, `product_section_top`, `jiffy_collections`, `product_section_bottom`, `jiffy_popups`, `jiffy_xp` (data only, last) (badges appear only through a Badge Area block in a dashboard section) |
 | Post / lesson | `header`, `product_outline`, `post_actions`, `jiffy_post_media`, `jiffy_post_body`, `jiffy_badges` (slide-down under the Badges button), `jiffy_post_confetti`, `post_completion`, `post_paywall`, `jiffy_xp` (data only) |
-| Category | `header`, `product_outline`, `category_progress_bar`, `jiffy_category` |
+| Category | `header`, `product_outline`, `category_progress_bar`, `jiffy_category`, `jiffy_xp` (data only) |
 | Categories (tabs) | `header`, `product_outline`, `jiffy_categories` (Modules), `jiffy_categories_favorites`, `jiffy_categories_rewards` (embeds `jiffy_badges` and the XP overview), `jiffy_categories_downloads`, `jiffy_xp` (data only) |
-| Search, announcements, comment, live session | `header`, `product_outline` plus Kajabi-native sections |
+| Search, announcements, comment, live session | `header`, `product_outline` plus Kajabi-native sections, `jiffy_xp` (data only) |
 
 | Section | Name in editor | Sub-skill |
 |---|---|---|
@@ -137,6 +137,20 @@ changes. Shapes:
 `blockOrder` array, send it with identical content. A block missing from `block_order` does not
 render.
 
+**A section that is not saved yet.** A section the trainer never saved in the editor is missing from
+`sections_index` (typical: `jiffy_xp` before XP is switched on for the first time). The MCP can treat
+the first write to it as a new page section and add its ID to `content_for_index`. Nexus has no
+dynamic sections: the templates place every section. With an ID in that list the course keeps
+working, but the Kajabi editor no longer shows the blocks of that section and deletes them on its
+next Save. Sending an empty list in that same write does not prevent it. So after the first write to
+such a section, send a second, separate write that holds nothing else:
+```json
+{"content_for_index": []}
+```
+Then read the index (`get_theme_content` without `section_filter`) and check that
+`render_order.content_for_index` is empty or absent. A later write to a section that is saved by then
+leaves the list alone.
+
 ## 6. Value formats
 
 | Setting type | Write | Example |
@@ -171,5 +185,18 @@ render.
 - **Never hide the sidebar or outline other than with their own toggles** (`sidebar_slider`,
   `show_outline`). The outline markup feeds the data cache that collections and badges read; it
   must stay in the page even when invisible.
+- **`content_for_index` stays empty.** Before the first write in a conversation, read the index
+  (`get_theme_content` without `section_filter`) and look at `render_order`. If `content_for_index`
+  lists a section, repair that first: write `{"content_for_index": []}`, read back, and only then
+  add or change blocks. Never send section IDs in `content_for_index`.
+- **The open editor does not see your writes.** A theme editor that is open keeps its own copy and
+  writes it back on Save, undoing what you wrote. After your writes, ask the trainer to reload the
+  editor before saving anything there.
+- **Give every block a clear name.** The block `name` is the label in the editor's block list; left
+  at its default the trainer sees a row of "Level", "Collection" or "Badge". When you add a block, or
+  change what an existing one is about, set `name` to what the block is plus what sets it apart, taken
+  from its own settings: a level `"Explorer - 100 XP"`, a collection `"Start here - banner slider"`, a
+  badge or popup `"Halfway - module 3"`, a card `"Card - Workbook"`. Without a title of its own, number
+  it (`"Badge 2 - offer"`). Keep a name the trainer chose, and never use a placeholder text as title.
 - If the trainer asks for something Nexus has no setting for, say so. Do not invent keys — an
   unknown key is accepted by the MCP and silently ignored by the theme.

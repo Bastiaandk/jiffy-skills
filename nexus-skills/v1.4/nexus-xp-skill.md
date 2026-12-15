@@ -6,11 +6,12 @@
 
 ## Section: `jiffy_xp` — "Jiffy - XP & Levels (global)"
 One global section with the global XP settings: points, levels, bonus lessons, offer XP, level-up, texts and the
-accent color. It shows nothing itself except the level-up popup. It sits last on the product and
-categories page (last in the editor sidebar) and on the post page right after the completion popup,
-above the paywall. Students earn XP for their progress; levels turn that XP into a title.
+accent color. It shows nothing itself except the level-up popup. It sits on every course page: last on the product,
+categories, category, search, announcements, comment and live session page (last in the editor sidebar)
+and on the post page right after the completion popup, above the paywall. Students earn XP for their progress; levels turn that XP into a title.
 XP is recalculated on every page load from Kajabi's own progress data, so it always matches the
-course and is never lost:
+course and is never lost. Lessons come from the course progress, modules from the sidebar outline that
+is in every page anyway (also when the sidebar or the outline is hidden), so XP adds no loop over the course:
 
 ```
 XP = completed lessons × xp_per_lesson
@@ -27,21 +28,23 @@ lines: they give no lesson XP, an excluded module is no module, and neither is n
 course XP.
 
 Where students see it (each place has its own show/hide setting, see the other skills):
-- **Product homepage** — `product_welcome.showprogress` = `"xp"`: a compact XP pill in the banner (instead of the percentage line);
-  hovering it shows the level, a bar and the XP to the next level. A total the student
+- **Title bar, every course page** — `header.show_xp`: a compact XP pill at the far right of the title bar
+  (header skill: show/hide and its button styling; below 992px icon and number only). Hovering it shows
+  the level, a bar and the XP to the next level. The pill shows the total on every page; only the product
+  and the post page celebrate (floating "+XP", sparks, level-up).
+- **Product homepage** — a total the student
   has not seen here yet counts up 0.5 s after the page has loaded; XP earned since the last visit
-  (e.g. a badge unlocked by an automation) also floats "+X". **The level-up popup appears only
+  (e.g. a badge unlocked by an automation) also floats "+X" from the pill. **The level-up popup appears only
   here**: a level reached on the post page waits until the next visit to the product page (noted
   at completion). With a level-up the popup comes **first** and the pill keeps its old total; when
   it closes, XP icons fly from the level circle to the pill and the count starts.
-- **Post page** — `post_actions.show_xp`: compact XP chip (icon only below 992px); "+XP" floats
-  from it when a lesson is completed. `post_completion.show_xp`: a large "+XP" with the XP icon,
+- **Post page** — "+XP" floats from the pill when a lesson is completed. `post_completion.show_xp`: a large "+XP" with the XP icon,
   a "You reached …" label on a new level and the XP to the next level in the completion popup (no
-  total, no bar: those live on the chip). While the popup is open the chip keeps its old total;
-  Cancel (or Esc, or a click beside the popup) lets XP icons fly from the "+XP" to the chip, which
+  total, no bar: those live on the pill). While the popup is open the pill keeps its old total;
+  Cancel (or Esc, or a click beside the popup) lets XP icons fly from the "+XP" to the pill, which
   then counts up. Leaving with Next, the Dashboard button or the countdown carries the XP to the
   next page (sessionStorage, 2 minutes): there the icons fly in from the middle of the screen to the
-  chip or pill. Unmarking the lesson takes its XP off at once (lesson, plus a module or course it
+  pill. Unmarking the lesson takes its XP off at once (lesson, plus a module or course it
   completed, plus bonus points), counting down. The level-up popup follows on the product page.
 - **Rewards tab** — `jiffy_categories_rewards.xp_overview` (show/hide; above the blocks, badges above or below it) plus its `xp_*` texts and
   styling (categories skill): the full overview with XP, level and bar, progress blocks (lessons,
@@ -69,7 +72,7 @@ XP is not visible in the Kajabi mobile app or a branded app: those ignore the th
 ### Animations
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `xp_animations` | Animations | pill_tabs | `"show"` (Yes), `"hide"` (No) | `"show"` | Every page remembers per session what the student last saw there (a page that has not shown the new total yet starts from the total before the last gain); when the total is higher, it counts up from that value (1.5 s, starting 0.5 s after the page has loaded) while the pill, chip or total throbs and shows the number in the accent colour, ends with a pulse, and the bar fills along; on a real gain the pill and chip also shed sparks. A refresh stays still. In the completion popup the gain, the total, the level and a bar count along. Always off for visitors with reduced motion. |
+| `xp_animations` | Animations | pill_tabs | `"show"` (Yes), `"hide"` (No) | `"show"` | Every page remembers per session what the student last saw there (a page that has not shown the new total yet starts from the total before the last gain); when the total is higher, it counts up from that value (1.5 s, starting 0.5 s after the page has loaded) while the pill or total throbs and shows the number in the accent colour, ends with a pulse, and the bar fills along; on a real gain the pill also sheds sparks. A refresh stays still. In the completion popup the gain, the total, the level and a bar count along. Always off for visitors with reduced motion. |
 
 ### Level-up
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -99,7 +102,7 @@ Two headers. The icon itself is a theme setting: `icon_xp` in Settings → Jiffy
 
 | Setting ID | Label | Type | Default | Notes |
 |---|---|---|---|---|
-| `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (banner pill without "Create pill" or with Button style Outline, action bar chip with Button fill None, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text colour. On a filled pill or filled action bar button the icon follows the button text instead. The icons flying in after a popup take the colour of the icon they land in. Blank: the colour of the text around it (banner text, action bar button text, Rewards text), so it always stays readable. |
+| `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (title bar pill without "Create button" or with Button style Outline, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text colour. On a solid pill the icon follows the button text instead. The icons flying in after a popup take the colour of the icon they land in. Blank: the colour of the text around it (title text, Rewards text), so it always stays readable. |
 | `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses six lightness steps of this colour's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
 | `bar_gradient` | Bar gradient | select | `"none"` | `"none"` or `"linear"`. Fill only, always left to right (no angle setting). |
 | `bar_gradient_color` | Bar gradient second color | color | `""` | Blank: a clearly lighter (dark bar, 50% white) or darker (light bar, 35% black) shade. Hidden while `bar_gradient` = none. |
@@ -123,7 +126,7 @@ level-up; a block at `min_xp` `"0"` replaces that start level.
 
 The level icon shows large in the level-up popup, before the level name in the completion popup,
 in the Rewards ladder (levels not reached yet are dimmed) and in the Rewards head, and small in
-the hover popover of the pill and the chip. On a level-up the icon shakes once (part of
+the hover popover of the pill. On a level-up the icon shakes once (part of
 `xp_animations`).
 
 ### Block: `xp_bonus` — "Bonus lessons"
@@ -158,13 +161,17 @@ Read the section first and send every existing block ID plus the new ones in `bl
 {"sections": {"jiffy_xp": {
   "settings": {"xp_enabled": "show"},
   "blocks": {
-    "lvl1": {"type": "xp_level", "settings": {"name": "Starter", "min_xp": "0"}},
-    "lvl2": {"type": "xp_level", "settings": {"name": "Explorer", "min_xp": "150"}},
-    "lvl3": {"type": "xp_level", "settings": {"name": "Master", "min_xp": "500"}}
+    "lvl1": {"type": "xp_level", "name": "Starter - 0 XP", "settings": {"name": "Starter", "min_xp": "0"}},
+    "lvl2": {"type": "xp_level", "name": "Explorer - 150 XP", "settings": {"name": "Explorer", "min_xp": "150"}},
+    "lvl3": {"type": "xp_level", "name": "Master - 500 XP", "settings": {"name": "Master", "min_xp": "500"}}
   },
   "block_order": ["lvl1", "lvl2", "lvl3"]
 }}}
 ```
+On a course where XP was never saved, the section is new to the saved data: follow this write with a
+second, separate write `{"content_for_index": []}` and check the index (see "A section that is not
+saved yet" in the main skill). Without it the levels work for students but the editor does not show
+the Level blocks and deletes them on Save.
 
 ## Choosing level thresholds
 In the theme editor, the **XP points** button in the Jiffy toolbar (next to Find IDs) shows what the
@@ -179,7 +186,7 @@ maximum as lessons × `xp_per_lesson` + modules × `xp_per_module` + `xp_course_
 - A Kajabi quiz completes the lesson even with a failing score, so it earns lesson XP too.
 - A module with 0 posts earns nothing; a locked or scheduled module can only be completed once released.
 - Unmarking a lesson lowers the XP again; replaying a completed lesson earns nothing.
-- On a very large course (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage) the cache holds only the modules the student has opened: bonus lessons, excluded lessons and post-triggered badges may not resolve there, and the XP total can be off. Avoid them on such a course; lesson, module and course XP come from Liquid and stay right.
+- On a very large course (above 6,000 lessons or 250 category pages, or one that does not fit in the browser's storage) the cache holds only the modules the student has opened: bonus lessons, excluded lessons and post-triggered badges may not resolve there, and the XP total can be off. Avoid them on such a course; lesson, module and course XP come from the page itself and stay right.
 - Bonus lessons and post-triggered badges are read from the sidebar outline cache. On a fresh session
   they can take a few seconds to count; the last total the student saw is shown meanwhile.
 - `min_xp` above the course maximum makes that level unreachable; the XP points overview flags it.

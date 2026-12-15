@@ -20,7 +20,6 @@ Button bar under the header. No blocks. Below 992px every button shows its icon 
 | `show_badges` | Badges | pill_tabs | `"show"`, `"hide"` | `"show"` | The Badges button opens the badges area (see Pitfalls). |
 | `show_lesson_completion` | Lesson Completion | pill_tabs | `"show"`, `"hide"` | `"show"` | The "Mark as complete" toggle. |
 | `show_favorite` | Favorite | pill_tabs | `"show"`, `"hide"` | `"show"` | Favorite toggle; favorited lessons appear on the Favorites tab. |
-| `show_xp` | XP & level | pill_tabs | `"show"`, `"hide"` | `"show"` | XP chip; hover shows level, bar and XP to the next level; below 992px only the XP icon (`icon_xp`, Jiffy - Icons), like the other buttons. The icon takes the XP Icon color with Button fill None, the button text when filled. Only visible when `jiffy_xp.xp_enabled` = `"show"` (see the xp skill). |
 | `show_pagination` | Prev/Next | pill_tabs | `"show"`, `"hide"` | `"show"` | Each button only renders when a previous/next post exists. |
 | `sticky_action_bar` | Make action bar sticky | pill_tabs | `"yes"` (Yes), `"no"` (No) | `"no"` | Sticks under the header while scrolling. |
 
@@ -41,7 +40,7 @@ Blank text = icon only.
 | `favorite` | Favorite button | text | — | `"Favorite"` | Hidden when `show_favorite` = `"hide"`. |
 
 ### Action Bar Styling
-Two headers in the editor: "Action bar" (the bar itself) and "Button styling" (every button in the bar: Home, Downloads, Community, Badges, Mark as complete, Favorite, Prev/Next, the XP chip and the duration badge).
+Two headers in the editor: "Action bar" (the bar itself) and "Button styling" (every button in the bar: Home, Downloads, Community, Badges, Mark as complete, Favorite, Prev/Next and the duration badge).
 
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
@@ -133,7 +132,7 @@ Popup after a lesson is completed. One popup for every lesson; there are no per-
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `show-popup` | Use a completion popup | pill_tabs | `"show"` (Yes), `"hide"` (No) | `"show"` | `"hide"` turns off the popup. Confetti is not affected. |
-| `show_xp` | XP earned in popup | pill_tabs | `"show"`, `"hide"` | `"show"` | A large "+XP" with the XP icon, a "You reached …" label on a new level and the XP to the next level, in the popup. On close the XP flies to the action bar chip (see the xp skill). Only visible when XP & Levels is on. |
+| `show_xp` | XP earned in popup | pill_tabs | `"show"`, `"hide"` | `"show"` | A large "+XP" with the XP icon, a "You reached …" label on a new level and the XP to the next level, in the popup. On close the XP flies to the XP pill in the title bar (see the xp skill). Only visible when XP & Levels is on. |
 
 ### General popup
 | Setting ID | Label | Type | Values / range | Default | Notes |

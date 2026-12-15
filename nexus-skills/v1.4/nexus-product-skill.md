@@ -14,8 +14,7 @@ Banner at the top of the homepage: avatar, "Welcome back, <first name>", course 
 |---|---|---|---|---|---|
 | `hidewelcome` | Show banner | pill_tabs | `"false"` (Show), `"true"` (Hide) | `"false"` | Inverted: `"true"` hides the whole banner. |
 | `showname` | First name | pill_tabs | `"true"` (Show), `"false"` (Hide) | `"true"` | First word of the member's name, after the welcome text. |
-| `showprogress` | Progress indicator | pill_tabs | `"xp"` (XP), `"true"` (Default), `"false"` (Hide) | `"true"` | Default = "<n>% <Progress text>". XP = the XP pill instead of the percentage line (only visible when `jiffy_xp.xp_enabled` = `"show"`, see the xp skill). Older saves hold the booleans `true`/`false`. |
-| `xp_pill` | Create pill | pill_tabs | `"true"` (Yes), `"false"` (No) | `"true"` | Only with `showprogress` = `"xp"`. The pill sits in the middle of the banner (inline below 992px); a hover popover shows level, bar and XP to the next level. Yes: the pill is dressed exactly like the Progress button (the Button styling group: style, size, colour, gradient, radius, text colour), so both match. No: plain text in the banner text colour, no background or rounding. The XP icon (`icon_xp`, Jiffy - Icons) takes the XP Icon color with No or with Button style Outline, the button text on a solid pill. |
+| `showprogress` | Progress indicator | pill_tabs | `"true"` (Default), `"false"` (Hide) | `"true"` | Default = "<n>% <Progress text>". Older saves hold the booleans `true`/`false`. A stored `"xp"` shows nothing: the XP pill is in the title bar now (`header.show_xp`, see the header skill); set `"true"` to get the percentage line back. |
 | `showbutton` | Progress button | pill_tabs | `"true"` (Show), `"false"` (Hide) | `"true"` | Independent of the progress indicator. |
 | `showavatar` | Avatar | pill_tabs | `"true"` (Show), `"false"` (Hide) | `"true"` | Avatar ring shows progress. |
 | `avatar_size` | Avatar size | pill_tabs | `"small"`, `"medium"`, `"large"` | `"large"` | Hidden when `showavatar` = `"false"`. |
@@ -25,15 +24,15 @@ Banner at the top of the homepage: avatar, "Welcome back, <first name>", course 
 |---|---|---|---|---|---|
 | `welcome` | Welcome text | text | — | `"Welcome back,"` | Header "Welcome text". |
 | `welcome_font_size` | Welcome text font size | range | 8–52 px | `"14"` | Applies to the title line on all screen sizes. |
-| `text_color` | Text color | color | blank allowed | — | Blank = theme text-area text colour. Also colours the XP pill when `xp_pill` = `"false"`. |
+| `text_color` | Text color | color | blank allowed | — | Blank = theme text-area text colour. |
 | `hide_welcome_text_mobile` | Welcome text on mobile | pill_tabs | `"false"` (Show), `"true"` (Hide) | `"true"` | Inverted. Hides only the welcome text on mobile; the name stays. |
-| `complete` | Progress text | text | — | `"Complete"` | Header "Progress text". Only with `showprogress` = `"true"`. |
+| `complete` | Progress text | text | — | `"Complete"` | Header "Progress text". Hidden when `showprogress` = `"false"`. |
 | `start` | Start text | text | — | `"Start Course"` | Progress button at 0 %; links to the next post. |
 | `resume` | Resume text | text | — | `"Resume Course"` | Progress button at 1–99 %; links to the next post. |
 | `again` | Restart course text | text | — | `"Start Course Over"` | Progress button at 100 %; links to the first post of the first category. |
 
 ### Button styling
-One set of settings for the Progress button **and** the XP pill; there are no separate pill settings. Only `xp_pill` = `"false"` overrules them (plain text).
+The Progress button. (The XP pill has its own button settings in the header.)
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | Outline: transparent with border and text in the button colour, pill included. |

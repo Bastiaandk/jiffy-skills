@@ -100,7 +100,7 @@ Font Awesome 5 Free. Write the **value** (full class string), not the label. Eac
 | `icon_favorite_custom` | Custom favorite icon | text | **`far` class** | — | Must be a `far` (outline) class, else the favorited state looks identical. |
 | `icon_badges` | Rewards / Badges icon | select | `fas fa-trophy` (Trophy), `fas fa-award` (Award), `fas fa-gift` (Gift), `custom` (Custom) | `"fas fa-trophy"` | Action bar and sidebar. |
 | `icon_badges_custom` | Custom rewards / badges icon | text | FA class or `<i>` tag | — | |
-| `icon_xp` | XP icon | select | `fas fa-bolt` (Bolt), `fas fa-star` (Star), `fas fa-gem` (Gem), `fas fa-heart` (Heart), `fas fa-fire` (Fire), `custom` (Custom) | `"fas fa-bolt"` | The XP symbol everywhere: banner pill, action bar chip, completion popups, Rewards total, sparks. Its colour is `xp_icon_color` in Jiffy - XP & Levels. |
+| `icon_xp` | XP icon | select | `fas fa-bolt` (Bolt), `fas fa-star` (Star), `fas fa-gem` (Gem), `fas fa-heart` (Heart), `fas fa-fire` (Fire), `custom` (Custom) | `"fas fa-bolt"` | The XP symbol everywhere: the title bar pill, completion popups, Rewards total, sparks. Its colour is `xp_icon_color` in Jiffy - XP & Levels. |
 | `icon_xp_custom` | Custom XP icon | text | FA class or `<i>` tag | — | |
 | `icon_downloads` | Downloads icon | select | `fas fa-file-download` (File download), `fas fa-download` (Download arrow), `fas fa-archive` (Archive), `custom` (Custom) | `"fas fa-file-download"` | Action bar, sidebar, post downloads list. |
 | `icon_downloads_custom` | Custom downloads icon | text | FA class or `<i>` tag | — | |
