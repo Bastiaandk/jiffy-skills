@@ -12,6 +12,7 @@ by that repo's publish script, which commits but does not push:
 |---|---|---|---|
 | Nexus | `../nexus/ai-skills/` (1.4), `ai-skills-evolution/` (1.2), `ai-skills-core/` (1.1) | `../nexus/sh/publish-ai-skills.sh [main\|evolution\|core]` | `nexus-skills/v1.x/` |
 | UpCourse | `../UpCourse/ai-skills/` | `../UpCourse/publish-ai-skills.sh` | `upcourse-skills/v1.x/` |
+| Linktopay Checkout | `../linktopay-checkout/ai-skills/` | `../linktopay-checkout/publish-ai-skills.sh` | `linktopay-skills/v5.x/` |
 
 Publishing is the last step of a release, after the version bump. Bastiaan pushes this repo
 himself.
