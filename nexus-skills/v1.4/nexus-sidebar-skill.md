@@ -91,7 +91,7 @@ All `"show"` (Show) / `"hide"` (Hide) unless noted; all hidden in the editor whe
 | `chatbot_agent_text_color` | Agent text color | color | — | `""` | Blank = global `text_dark`. |
 | `chatbot_primary` | Chatbox color | color | — | `""` | Blank = global `primary_color`. |
 | `chatbot_accent` | Chatbox toggle color | color | — | `""` | Blank = global `accent_color`. |
-| `chatbot_primary_text` | Chatbox text | color | — | `""` | A colour, not text. Blank = `text_light` or `text_dark`, by contrast with the chatbox colour. |
+| `chatbot_primary_text` | Chatbox text | color | — | `""` | A color, not text. Blank = `text_light` or `text_dark`, by contrast with the chatbox color. |
 
 ### Store Settings
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -109,7 +109,7 @@ All `"show"` (Show) / `"hide"` (Hide) unless noted; all hidden in the editor whe
 |---|---|---|---|---|---|
 | `background_color` | Background color | color | — | `""` | Blank = global `sidebar_background` ("Navigation background"). |
 | `color` | Text color | color | not blank | `"#fff"` | Text and icons. |
-| `searchinputfield` | Search - Input field | color | — | `""` | Text colour in the search field while typing (focus only). Blank = browser default. |
+| `searchinputfield` | Search - Input field | color | — | `""` | Text color in the search field while typing (focus only). Blank = browser default. |
 | `kg_outline_border` | Border | pill_tabs | `"border"` (Show), `"none"` (Hide) | `"none"` | 1px line under each menu item and outline category. |
 | `kg_outline_border_color` | Border color | color | not blank | `"#666666"` | Hidden when `kg_outline_border` = `"none"`. |
 | `item_spacing` | Spacing between cards | range | 0–30 px | `"10"` | Gap between card blocks. |
@@ -151,5 +151,5 @@ All card settings → **`nexus-blocks-skill.md`**, which also covers the sidebar
 - New sidebar card: send `width: "12"` (or omit). Copying a dashboard card's `"4"` gives a third-width card in a 330px column.
 - Card conditions (offer, category, post triggers) and their pitfalls → blocks skill. Post-trigger cards depend on the outline cache, another reason never to remove the outline.
 - Cards are hidden while the desktop slider is collapsed; with `sidebar_desktop` = `"slider"` students only see them after opening the sidebar.
-- `chatbot_primary_text` is a colour, not a label.
+- `chatbot_primary_text` is a color, not a label.
 - Sidebar background blank = global Navigation background (`sidebar_background`), not the page background.

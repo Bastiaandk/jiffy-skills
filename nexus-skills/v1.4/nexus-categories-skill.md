@@ -30,7 +30,7 @@ Modules tab. One card per top-level category of the product (not per post), in c
 |---|---|---|---|---|---|
 | `collection_type` | Collection style | select | `"slider3"` (Slider: 3 posts), `"slider4"` (Slider: 4 posts), `"lines"` (Grid: post lines), `"grid2"` (Grid: 2 posts), `"grid3"` (Grid: 3 posts), `"grid4"` (Grid: 4 posts) | `"grid3"` | Only these six values. |
 | `show_two` | Mobile posts per row | pill_tabs | `"one"` (1), `"two"` (2) | `"two"` | Mobile ≤767px. Hidden when `collection_type` = `lines`/`slider3`/`slider4`. |
-| `heading` | Collection heading | rich_text | — | `""` | Shown above the cards; text colour auto-contrasts with `background_color` (or page background). |
+| `heading` | Collection heading | rich_text | — | `""` | Shown above the cards; text color auto-contrasts with `background_color` (or page background). |
 
 ### Card Styling
 The Banner Layout (`banner_*`), Focus Card Settings (`*focus*`) and Preview Card Settings (`*preview*`) fields are in the schema but always hidden: they only apply to banner/focus styles, which are not selectable. Do not write them.
@@ -56,7 +56,7 @@ The Banner Layout (`banner_*`), Focus Card Settings (`*focus*`) and Preview Card
 | `progress_bar_color` | Progress bar color | color | hex | `"#ffffff"` | Hidden when `show_progress_bar` = `hide`. |
 | `show_hover_animation` | Hover animation | pill_tabs | `"show"` (Show), `"hide"` (Off) | `"show"` | Not applied to `lines`. |
 | `show_card_shadow` | Card shadow | pill_tabs | `"show"`, `"hide"` | `"show"` | |
-| `item_background_color` | Card background color | color | hex or `""` | `"#000000"` | Blank → theme `page_background`. Also the colour of the text gradient on image. |
+| `item_background_color` | Card background color | color | hex or `""` | `"#000000"` | Blank → theme `page_background`. Also the color of the text gradient on image. |
 | `text_color` | Card text color | color | hex or `""` | `""` | Blank → `text_light`/`text_dark`, auto-contrast with the card background. |
 | `item_border_type` | Border type | select | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"double"`, `"ridge"` | `"none"` | Blank → `solid` (so blank ≠ None). |
 | `item_border_width` | Border width | range | 0–50 px | — | Blank → 1. |
@@ -68,7 +68,7 @@ The Banner Layout (`banner_*`), Focus Card Settings (`*focus*`) and Preview Card
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `background_color` | Background color | color | hex or `""` | `""` | Behind the whole collection. Blank → transparent. |
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own colour. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own color. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Hidden when the gradient is `"none"`. |
 | `show_shadow` | Section shadow | pill_tabs | `"show"`, `"hide"` | `"hide"` | |
@@ -128,7 +128,7 @@ Rewards tab, three frames: the global badges section (`jiffy_badges`), the XP ov
 
 ### Group: XP & Level Styling
 The XP overview on the Rewards tab. Only visible when `jiffy_xp.xp_enabled` = `"show"`; points, levels and
-the XP icon and bar colours live in `jiffy_xp` (xp sub-skill). The overview sits above the blocks, below the badges when `badges_position` = `"top"`:
+the XP icon and bar colors live in `jiffy_xp` (xp sub-skill). The overview sits above the blocks, below the badges when `badges_position` = `"top"`:
 the head (title, total, level, bar), the progress blocks, then five panels two by two — module progress and XP chart,
 bonus lessons and extra rewards, levels. Every panel is a dropdown, closed until the student clicks its title. Each panel has its own Show/Hide; a panel alone on its row (its neighbour hidden or empty)
 takes the full width, and on mobile every panel does. Every setting below except
@@ -138,7 +138,7 @@ takes the full width, and on mobile every panel does. Every setting below except
 |---|---|---|---|---|---|
 | `xp_show_max` | Maximum XP | pill_tabs | `"show"`, `"hide"` | `"show"` | The "/ 1,120" after the total. |
 | `xp_show_sources` | Progress blocks | pill_tabs | `"show"`, `"hide"` | `"show"` | One row of blocks under the bar: lessons, modules, badges, bonus lessons, extra rewards (done / total) and course (% of lessons done). A block without points or items hides; the others share the row. Two per row on mobile. |
-| `xp_show_modules` | Module progress | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. Every module (top-level category with at least one lesson, subcategory lessons included) in outline order: the title as a link, a mini bar in the XP bar colours, done / total, a check when complete. A locked module shows a lock, a scheduled one a calendar, both without a link. More than 10 modules: the list starts at the first open module (all done: the last 10), the completed ones before it fold into one line, and a button shows all. |
+| `xp_show_modules` | Module progress | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. Every module (top-level category with at least one lesson, subcategory lessons included) in outline order: the title as a link, a mini bar in the XP bar colors, done / total, a check when complete. A locked module shows a lock, a scheduled one a calendar, both without a link. More than 10 modules: the list starts at the first open module (all done: the last 10), the completed ones before it fold into one line, and a button shows all. |
 | `xp_show_chart` | XP chart | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel "XP breakdown": a donut of all XP in the course with the total in the middle; each source an arc of what it earned, the rest the track. Six lightness steps of `jiffy_xp.bar_color`, dark to light: lessons, modules, badges, bonus lessons, extra rewards, course. A legend gives each source earned / maximum XP; the progress blocks get a matching dot. |
 | `xp_show_bonus` | Bonus lessons | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. The bonus lessons of `jiffy_xp` as links with their XP, a check when done, a lock when locked. Read from the outline cache, so a lesson can appear a moment after the page. Hidden when there are no bonus lessons. |
 | `xp_show_offers` | Extra rewards | pill_tabs | `"show"`, `"hide"` | `"show"` | Panel. The `xp_offer` blocks of `jiffy_xp`: owned ones with a check; the others with their XP, the hint under the name and the name as a link when the block has one. A block set to "When earned" appears once owned. Hidden when there are none. |
@@ -158,18 +158,18 @@ takes the full width, and on mobile every panel does. Every setting below except
 | `xp_background_gradient_color` | Background Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `xp_background_gradient_angle` | Background Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `xp_text_color` | Text color | color | hex or `""` | `""` | Blank: theme text color. |
-| `xp_block_background` | Background color (XP panels styling) | color | hex or `""` | `""` | The progress blocks and the panels. Blank: no background, the panels sit flush. With a colour the blocks and panels get it (panels with padding) and the text turns light or dark to match. |
-| `xp_block_gradient` | Gradient (XP panels styling) | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the blocks background (blank: page colour). |
+| `xp_block_background` | Background color (XP panels styling) | color | hex or `""` | `""` | The progress blocks and the panels. Blank: no background, the panels sit flush. With a color the blocks and panels get it (panels with padding) and the text turns light or dark to match. |
+| `xp_block_gradient` | Gradient (XP panels styling) | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the blocks background (blank: page color). |
 | `xp_block_gradient_color` | Gradient second color (XP panels styling) | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `xp_block_gradient_angle` | Gradient angle (XP panels styling) | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `xp_shadow` | Add shadow | checkbox | `true` / `false` | `"false"` | |
 | `xp_border_type` | Border type | select | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"double"`, `"ridge"` | `"none"` | |
 | `xp_border_width` | Border width | range | 0–50 px | `"1"` | Hidden when `xp_border_type` = `"none"`. |
-| `xp_border_color` | Border color | color | hex or `""` | `""` | Blank: the overview's text colour (`xp_text_color` or the theme text colour). Hidden when `xp_border_type` = `"none"`. |
+| `xp_border_color` | Border color | color | hex or `""` | `""` | Blank: the overview's text color (`xp_text_color` or the theme text color). Hidden when `xp_border_type` = `"none"`. |
 | `xp_border_radius` | Border radius | range | 0–40 px | `"8"` | Section, progress blocks and panels. |
 | `xp_padding` | Padding | spacer | top/right/bottom/left px | placeholder 20 | Empty side: 20px. |
 
-The `ba_*` override is all-or-nothing: as soon as any of the three is set, the badge area gets a forced background — `ba_background_color`, or theme `text_area_background` when that one is blank. With all three empty/off, the badges section keeps its own colours. An own colour or gradient here replaces the badges section's own gradient on this tab.
+The `ba_*` override is all-or-nothing: as soon as any of the three is set, the badge area gets a forced background — `ba_background_color`, or theme `text_area_background` when that one is blank. With all three empty/off, the badges section keeps its own colors. An own color or gradient here replaces the badges section's own gradient on this tab.
 
 ### Group: Badge Area Styling
 Hidden in the editor when `badges_position` = `"none"`.
@@ -178,7 +178,7 @@ Hidden in the editor when `badges_position` = `"none"`.
 |---|---|---|---|---|---|
 | `ba_background_color` | Background color | color | hex or `""` | — | Overrides the badges section background on this tab only. |
 | `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badge area (on `ba_background_color`, blank: `text_area_background`); replaces the badges section's own gradient here. |
-| `ba_text_color` | Text color | color | hex or `""` | — | Overrides badge text colour on this tab only. Blank → auto-contrast with the badge-area background. |
+| `ba_text_color` | Text color | color | hex or `""` | — | Overrides badge text color on this tab only. Blank → auto-contrast with the badge-area background. |
 | `ba_shadow` | Show shadow | checkbox | `true`/`false` | `false` | Shadow on the badge area. |
 | `ba_border_radius` | Border radius | text | px, number only | `""` | This tab only. Blank: the Jiffy Badges section. |
 | `ba_padding` | Padding | spacer | px | — | This tab only. Blank side: the Jiffy Badges section. |
@@ -197,8 +197,8 @@ The frame around the blocks (bonuses, certificate). Hidden when `bonus_area` = `
 | `showbgimage` | Show background image | checkbox | `true`/`false` | `"false"` | |
 | `bgimage` | Background image | image_picker | — | `""` | Hidden when `showbgimage` = false. |
 | `bgimage_blur` | Background image blur | range | 0–20 px | `"0"` | Hidden when `showbgimage` = false. |
-| `background_color` | Background color | color | hex or `""` | — | Overlay on top of the image. Blank → transparent; text colour auto-contrasts with page background. |
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the section background (own colour, else the page colour). Hidden and inactive while `showbgimage` is on: the image wins. |
+| `background_color` | Background color | color | hex or `""` | — | Overlay on top of the image. Blank → transparent; text color auto-contrasts with page background. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the section background (own color, else the page color). Hidden and inactive while `showbgimage` is on: the image wins. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `shadow` | Add shadow | checkbox | `true`/`false` | `"false"` | |
@@ -214,7 +214,7 @@ In this order: Preview, Badge Area, XP & Level Area, Bonus Area.
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `show_awards_admin` | Preview Rewards in editor | checkbox | `true`/`false` | `"false"` | Editor-only tab preview. |
-| `badges_position` | Badge Area | select | `"top"` (Top: above the XP overview), `"middle"` (Middle: between the XP overview and the blocks), `"bottom"` (Bottom: below the blocks), `"none"` (Hidden) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colours below. |
+| `badges_position` | Badge Area | select | `"top"` (Top: above the XP overview), `"middle"` (Middle: between the XP overview and the blocks), `"bottom"` (Bottom: below the blocks), `"none"` (Hidden) | `"top"` | Where `jiffy_badges` renders. Badge content and badge styling → badges sub-skill; the `ba_*` colors below. |
 | `xp_overview` | XP & Level Area | pill_tabs | `"show"`, `"hide"` | `"show"` | Always above the blocks. Only visible when `jiffy_xp.xp_enabled` = `"show"`; its texts and styling are in the XP & Levels Overview group below. |
 | `bonus_area` | Bonus Area | pill_tabs | `"show"`, `"hide"` | `"show"` | Hide: the blocks and their frame are not shown; the Bonus & Certificate Styling group hides too. |
 
@@ -253,4 +253,4 @@ All settings → **`nexus-blocks-skill.md`**; the other block type here is `code
 - Leave every `*_admin` preview checkbox off (`false`, boolean) after use, and never turn on more than one.
 - Tab titles and breadcrumb labels are header settings, not settings of these sections.
 - To remove a tab for students, hide its sidebar link (sidebar sub-skill); these sections have no show/hide setting.
-- Rewards badge content (which badges, unlock rules) is the `jiffy_badges` section → badges sub-skill. Only position and colour overrides live here.
+- Rewards badge content (which badges, unlock rules) is the `jiffy_badges` section → badges sub-skill. Only position and color overrides live here.

@@ -69,8 +69,8 @@ Two headers in the editor: "Action bar" (the bar itself) and "Button styling" (e
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `ba_background_color` | Background color | color | hex or blank | — | Badges area under the bar. Overrides the `jiffy_badges` section background on this page. Blank = action bar background. |
-| `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badges area; an own colour or gradient replaces the badges section's own gradient here. |
-| `ba_text_color` | Text color | color | hex or blank | — | Overrides badge text/label colours here. Blank = `text_light`/`text_dark` by area background. |
+| `ba_background_gradient` / `ba_background_gradient_color` / `ba_background_gradient_angle` | Gradient / second color / angle | | | `"none"` / `""` / `"135"` | A linear gradient on the badges area; an own color or gradient replaces the badges section's own gradient here. |
+| `ba_text_color` | Text color | color | hex or blank | — | Overrides badge text/label colors here. Blank = `text_light`/`text_dark` by area background. |
 | `ba_shadow` | Show shadow | checkbox | — | `false` | |
 
 ## Section: `jiffy_post_media` — "Post - Media section"
@@ -90,7 +90,7 @@ The lesson media: quiz, live session, audio or video (first one present). No blo
 | `quizbg` | Quiz background | color | hex or blank | `"#ebe8e2"` | Same. |
 | `quizcardbg` | Quiz card background | color | hex or blank | `"#fff"` | Same. |
 
-The video/audio player colour is the theme's `primary_color`, not a section setting.
+The video/audio player color is the theme's `primary_color`, not a section setting.
 
 ### Desktop Layout
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -149,7 +149,7 @@ Popup after a lesson is completed. One popup for every lesson; there are no per-
 | `auto_advance` | Auto advance to next lesson | checkbox | — | `"false"` | Shows the next lesson card and goes there after an 8 s countdown (fixed). Needs a next post; Cancel stops it. |
 | `starts_text` | Next video | text | — | `"Next Lesson Starts In"` | Hidden when `auto_advance` = false. |
 | `seconds_text` | Seconds text | text | — | `"Seconds"` | Hidden when `auto_advance` = false. |
-| `overlay_background` | Overlay background | color | colour or blank | `"rgba(220, 202, 184, 0.2)"` | Over a 20px blur. Blank = blur only. |
+| `overlay_background` | Overlay background | color | color or blank | `"rgba(220, 202, 184, 0.2)"` | Over a 20px blur. Blank = blur only. |
 | `box_background` | Box background | color | hex | `"#ffffff"` | Blank = stylesheet default. |
 | `text_color` | Text color | color | hex | `"#000000"` | Blank = stylesheet default. |
 | `button_color` | Button background color | color | hex or `""` | `""` | Blank: the theme accent color. Hover is 10% darker. |
@@ -178,9 +178,9 @@ Modal over the lesson when Kajabi shows the post as paywalled (paywall enabled i
 |---|---|---|---|---|---|
 | `show_purchase_cta` | Show purchase CTA | checkbox | — | `"true"` | Opens Kajabi's checkout popup for the paywall offer. |
 | `purchase_cta_text` | Purchase CTA text | text | — | `"Purchase"` | |
-| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `accent_color`. Outline/subtle use it as text/border colour. |
-| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only (hidden for Outline and Subtle), fixed 135°, dims on hover. Blank second colour: an automatic shade. |
-| `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button colour. |
+| `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `accent_color`. Outline/subtle use it as text/border color. |
+| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only (hidden for Outline and Subtle), fixed 135°, dims on hover. Blank second color: an automatic shade. |
+| `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button color. |
 | `btn_width` | Button width | pill_tabs | `"full"` (Full), `"auto"` (Auto) | `"full"` | |
 | `btn_style` | Button style | pill_tabs | `"solid"` (Solid), `"outline"` (Outline), `"subtle"` (Subtle) | `"solid"` | Subtle = text only, transparent background and border. |
 | `btn_size` | Button size | pill_tabs | `"small"` (sm), `"medium"` (md), `"large"` (lg) | `"medium"` | 14/16/18 px text. |
@@ -197,7 +197,7 @@ Modal over the lesson when Kajabi shows the post as paywalled (paywall enabled i
 | `border_width` | Border width | range | 0–50 px | `"1"` | Needs `border_type` ≠ `"none"`. |
 | `border_color` | Border color | color | hex or blank | `"#ccc"` | Blank = `#ccc`. |
 | `border_radius` | Border radius | range | 0–100 px | `"10"` | Modal corners. |
-| `overlay_background` | Overlay background color | color | colour or blank | `""` | Behind the modal. Blank = Kajabi default. |
+| `overlay_background` | Overlay background color | color | color or blank | `""` | Behind the modal. Blank = Kajabi default. |
 
 ### Block: `paywall_text` — "Text"
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -210,7 +210,7 @@ Modal over the lesson when Kajabi shows the post as paywalled (paywall enabled i
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `autoplay` | Autoplay | checkbox | — | `"false"` | |
-| `video` | Video | video | Kajabi video | — | Player colour = theme `accent_color`. |
+| `video` | Video | video | Kajabi video | — | Player color = theme `accent_color`. |
 | `image` | Image | image_picker | — | — | Poster image; suggested 1856 × 1044. |
 | `margin` | Outside spacing | spacer | **rem** | placeholder 1/0/1/0 | Blank side = 0 rem. |
 
@@ -232,7 +232,7 @@ Extra button inside the modal, separate from the purchase button.
 | `btn_new_tab` | Open in new tab | checkbox | — | `""` | `true` opens in a new tab. |
 | `btn_background_color` | Button background color | color | hex or blank | `""` | Blank = theme `accent_color`. |
 | `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, fixed 135°, dims on hover. |
-| `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button colour. |
+| `btn_text_color` | Button text color | color | hex or blank | `""` | Solid only. Blank = `text_light`/`text_dark` by button color. |
 | `btn_width` | Button width | pill_tabs | `"full"` (Full), `"auto"` (Auto) | `"full"` | |
 | `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"`, `"subtle"` | `"solid"` | Subtle = text only. |
 | `btn_size` | Button size | pill_tabs | `"small"` (sm), `"medium"` (md), `"large"` (lg) | `"medium"` | |
@@ -240,7 +240,7 @@ Extra button inside the modal, separate from the purchase button.
 
 ## Pitfalls
 - A completion popup and lesson confetti fire once per real completion. Replaying a lesson that was already complete when the page loaded triggers neither.
-- **Badges sit in a hidden slide-down** under the action bar, opened only by the Badges button. With `show_badges` = `"hide"` students cannot reach the badges on the post page. Badge content and unlock rules are in the badges skill; only the area colours (`ba_*`) live here.
+- **Badges sit in a hidden slide-down** under the action bar, opened only by the Badges button. With `show_badges` = `"hide"` students cannot reach the badges on the post page. Badge content and unlock rules are in the badges skill; only the area colors (`ba_*`) live here.
 - **Edit/test toggles** (`show-edit`, `editconfetti`, `edit_paywall_modal`) only affect the Kajabi editor, but leave them off after a preview so the editor stays usable.
 - `show-edit` is a pill with string values: write `"true"`/`"false"`, not booleans.
 - `lessonconfettistyle` "School Parade" is `"school"`.

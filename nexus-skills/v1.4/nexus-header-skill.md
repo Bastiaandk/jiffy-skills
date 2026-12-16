@@ -72,13 +72,13 @@ The student's XP total as a pill at the far right of the title bar, on every cou
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `sticky_header` | Make header sticky | pill_tabs | `"yes"` (Yes), `"no"` (No) | `"no"` | Header sticks to the top while scrolling. |
-| `background_color` | Background color | color | hex or blank | `""` | Blank uses global `sidebar_background` (Navigation background). There is no separate global header colour. |
-| `text_color` | Text color | color | hex or blank | — | h1 colour on all pages. Blank: derived from `background_color` (dark → global `text_light`, light → `text_dark`); if that is blank too, derived the same way from global `sidebar_background`. |
+| `background_color` | Background color | color | hex or blank | `""` | Blank uses global `sidebar_background` (Navigation background). There is no separate global header color. |
+| `text_color` | Text color | color | hex or blank | — | h1 color on all pages. Blank: derived from `background_color` (dark → global `text_light`, light → `text_dark`); if that is blank too, derived the same way from global `sidebar_background`. |
 | `title_font_size` | Title font size | range | 10–100 px | `"24"` | Desktop only; at ≤767px the h1 is fixed at 1.8em. |
 | `breadcrumb_color` | Breadcrumb color | color | hex or blank | — | Linked crumbs and dividers. Blank: same chain as `text_color` (header background → global `sidebar_background`). |
 | `breadcrumb_color_active` | Breadcrumb active & toggle color | color | hex or blank | — | Last (current) crumb and the mobile sidebar toggle icon. Blank: last crumb uses global `accent_color`. |
 | `breadcrumbs_font_size` | Breadcrumb font size | range | 12–32 px | `"12"` | 80% of this at ≤767px. |
-| `pill_button` | Create button | pill_tabs | `"true"` (Yes), `"false"` (No) | `"true"` | No: plain text in the colour of the title, no background; the XP icon keeps the XP Icon color. The other `pill_*` settings are hidden with No. |
+| `pill_button` | Create button | pill_tabs | `"true"` (Yes), `"false"` (No) | `"true"` | No: plain text in the color of the title, no background; the XP icon keeps the XP Icon color. The other `pill_*` settings are hidden with No. |
 | `pill_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | Solid: the XP icon follows the button text. Outline: the icon keeps the XP Icon color (`jiffy_xp.xp_icon_color`). |
 | `pill_size` | Button size | pill_tabs | `"small"`, `"medium"`, `"large"` | `"medium"` | |
 | `pill_color` | Button color | color | hex or blank | `""` | Blank: the theme accent color. |
@@ -88,7 +88,7 @@ The student's XP total as a pill at the far right of the title bar, on every cou
 | `pill_text_color` | Button text color | color | hex or blank | `""` | Solid style only. Blank: light or dark to match the button color. |
 | `pill_radius` | Button border radius | range | 0–30 px | `"30"` | |
 
-Four headings in this group: "Header" (`sticky_header`, `background_color`), "Page title" (`text_color`, `title_font_size`), "Breadcrumbs" (the three `breadcrumb*` styling settings, which stay visible with breadcrumbs off because the active colour also colours the mobile sidebar toggle) and "Info styling" (the `pill_*` settings). They style the XP pill and stay visible when it is hidden.
+Four headings in this group: "Header" (`sticky_header`, `background_color`), "Page title" (`text_color`, `title_font_size`), "Breadcrumbs" (the three `breadcrumb*` styling settings, which stay visible with breadcrumbs off because the active color also colors the mobile sidebar toggle) and "Info styling" (the `pill_*` settings). They style the XP pill and stay visible when it is hidden.
 
 ### Refresh option in preview
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -101,5 +101,5 @@ Four headings in this group: "Header" (`sticky_header`, `background_color`), "Pa
 - "Change the Favorites/Rewards/Downloads page title" is a header setting (`*_title`), not a setting of the Jiffy - Favorites/Rewards/Downloads sections.
 - Changing an h1 title does not change the matching breadcrumb, and the other way round. Post and category titles come from Kajabi content, not from header settings.
 - On the live session page the breadcrumb shows the "Live session" title (`live_session_title`), like search and announcements show their own label.
-- Blank colours are derived from the background, not inherited from a "header" global. To change the header background together with the sidebar, change global `sidebar_background` (preferences skill); to change only the header, set `background_color`.
-- Header settings are global: there is no per-page or per-module title colour or size.
+- Blank colors are derived from the background, not inherited from a "header" global. To change the header background together with the sidebar, change global `sidebar_background` (preferences skill); to change only the header, set `background_color`.
+- Header settings are global: there is no per-page or per-module title color or size.

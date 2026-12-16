@@ -17,8 +17,8 @@ No groups, no blocks. Inner padding (10px 20px) and corner radius (0) are hard-c
 | `show_progress` | Show progress bar | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | Hides the whole bar and text. |
 | `complete_text` | Complete text | text | free text | `"Lessons Complete"` | Shown after the count, e.g. "3/10 Lessons Complete". |
 | `background_color` | Background color | color | hex or `""` | — | Blank = transparent (page background shows). |
-| `text_color` | Text color | color | hex or `""` | — | Count and text colour; also the thin divider line under the bar (20 % opacity). Blank = inherited text colour and no divider. |
-| `progress_color` | Progress bar color | color | hex or `""` | — | Fill colour; the track is this colour at 20 %. Blank = fill uses `text_color`, and no track. |
+| `text_color` | Text color | color | hex or `""` | — | Count and text color; also the thin divider line under the bar (20 % opacity). Blank = inherited text color and no divider. |
+| `progress_color` | Progress bar color | color | hex or `""` | — | Fill color; the track is this color at 20 %. Blank = fill uses `text_color`, and no track. |
 | `bar_height` | Progress bar height | range | 4–20 px | `"8"` | Blank = 8. |
 | `show_shadow` | Show shadow | checkbox | `true` / `false` | `false` | Small drop shadow under the bar. Checkbox, not a pill. |
 
@@ -31,12 +31,12 @@ cards. The category is always the page's own. No blocks; all settings are sectio
 |---|---|---|---|---|---|
 | `collection_type` | Collection style | select | `"slider3"` (Slider: 3 posts), `"slider4"` (Slider: 4 posts), `"lines"` (Grid: post lines), `"grid2"` (Grid: 2 posts), `"grid3"` (Grid: 3 posts), `"grid4"` (Grid: 4 posts) | `"grid3"` | Only these six. No banner or focus slider in this section. |
 | `show_two` | Mobile posts per row | pill_tabs | `"one"` (1), `"two"` (2) | `"two"` | Grid layouts only, ≤767px. Hidden when `collection_type` = `lines`, `slider3` or `slider4`. |
-| `heading` | Collection heading | rich_text | HTML | `""` | Shown above the cards. Its colour is automatic (light/dark from `background_color`, else the page background); `text_color` does not affect it. |
+| `heading` | Collection heading | rich_text | HTML | `""` | Shown above the cards. Its color is automatic (light/dark from `background_color`, else the page background); `text_color` does not affect it. |
 
 ### Card Styling
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. On image/hover: gradient overlay in the card background colour. Hidden when `collection_type` = `lines`. |
+| `text_placement` | Text placement | select | `"hover"` (Show on hover), `"on_image"` (Show on image), `"below"` (Below image) | `"on_image"` | Hover: on touch screens and phones the text sits below the image. On image/hover: gradient overlay in the card background color. Hidden when `collection_type` = `lines`. |
 | `text_align` | Text alignment | align | `"left"`, `"center"`, `"right"` | `"left"` | |
 | `show_title` | Title | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | |
 | `title_font_size` | Title font size | range | 10–32 px | `"14"` | Desktop (>991px). Blank = 18. |
@@ -52,7 +52,7 @@ cards. The category is always the page's own. No blocks; all settings are sectio
 | `show_completed` | Post info: completed | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | |
 | `show_post_info_mobile` | Post info (mobile) | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"hide"` | `hide` removes all post info ≤991px. |
 | `show_progress_bar` | Progress bar | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"hide"` | 3px bar at the bottom of a post card image. Not the bar at the top of the page (that is `category_progress_bar`). |
-| `progress_bar_color` | Progress bar color | color | hex | `"#ffffff"` | Fill; track is the same colour at 30 %. Hidden when `show_progress_bar` = `hide`. |
+| `progress_bar_color` | Progress bar color | color | hex | `"#ffffff"` | Fill; track is the same color at 30 %. Hidden when `show_progress_bar` = `hide`. |
 | `show_hover_animation` | Hover animation | pill_tabs | `"show"` (Show), `"hide"` (Off) | `"show"` | Slight zoom on hover; no zoom in `lines`. |
 | `show_card_shadow` | Card shadow | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | |
 | `item_background_color` | Card background color | color | hex or `""` | `"#000000"` | Blank = theme `page_background`. A dark card adds a text shadow to on-image text. |
@@ -67,7 +67,7 @@ cards. The category is always the page's own. No blocks; all settings are sectio
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `background_color` | Background color | color | hex or `""` | `""` | Collection box background. Blank = transparent. |
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own colour. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own color. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Hidden when the gradient is `"none"`. |
 | `show_shadow` | Section shadow | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"hide"` | Pill with `show`/`hide`, not a checkbox. |
@@ -99,7 +99,7 @@ cards. The category is always the page's own. No blocks; all settings are sectio
   `show_progress_bar` / `progress_bar_color`. Ask if unclear.
 - The card bar only appears on posts with progress above 0 and below 100 % (started, not
   finished). Unstarted, completed and subcategory cards show no bar, so turning it on can look like
-  "nothing happened". Default colour `#ffffff` can vanish on light images.
+  "nothing happened". Default color `#ffffff` can vanish on light images.
 - `show_shadow` differs per section: `category_progress_bar` takes boolean `true`/`false`;
   `jiffy_category` takes `"show"`/`"hide"`. The code accepts the boolean and the strings `"true"`/`"false"`.
 - A saved `border_radius` (or `progress_text`) under `category_progress_bar` is a leftover; the

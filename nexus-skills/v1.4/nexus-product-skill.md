@@ -24,7 +24,7 @@ Banner at the top of the homepage: avatar, "Welcome back, <first name>", course 
 |---|---|---|---|---|---|
 | `welcome` | Welcome text | text | — | `"Welcome back,"` | Header "Welcome text". |
 | `welcome_font_size` | Welcome text font size | range | 8–52 px | `"14"` | Applies to the title line on all screen sizes. |
-| `text_color` | Text color | color | blank allowed | — | Blank = theme text-area text colour. |
+| `text_color` | Text color | color | blank allowed | — | Blank = theme text-area text color. |
 | `hide_welcome_text_mobile` | Welcome text on mobile | pill_tabs | `"false"` (Show), `"true"` (Hide) | `"true"` | Inverted. Hides only the welcome text on mobile; the name stays. |
 | `complete` | Progress text | text | — | `"Complete"` | Header "Progress text". Hidden when `showprogress` = `"false"`. |
 | `start` | Start text | text | — | `"Start Course"` | Progress button at 0 %; links to the next post. |
@@ -35,22 +35,22 @@ Banner at the top of the homepage: avatar, "Welcome back, <first name>", course 
 The Progress button. (The XP pill has its own button settings in the header.)
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | Outline: transparent with border and text in the button colour, pill included. |
+| `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | Outline: transparent with border and text in the button color, pill included. |
 | `btn_size` | Button size | pill_tabs | `"small"`, `"medium"`, `"large"` | `"medium"` | Padding and font size; the pill follows, so button and pill have the same height. |
-| `btn_background_color` | Button color | color | blank allowed | — | Blank: the theme accent colour. Solid: fill (darkens a little on hover); Outline: border + text colour. |
-| `btn_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | Solid style only (hidden for Outline): a linear gradient on the button colour (blank: the theme accent colour); dims slightly on hover. |
+| `btn_background_color` | Button color | color | blank allowed | — | Blank: the theme accent color. Solid: fill (darkens a little on hover); Outline: border + text color. |
+| `btn_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | Solid style only (hidden for Outline): a linear gradient on the button color (blank: the theme accent color); dims slightly on hover. |
 | `btn_gradient_color` | Button gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter or darker shade. Hidden when the button gradient is `"none"` or the style is Outline. |
 | `btn_gradient_angle` | Button gradient angle | range | 0–360 | `"135"` | Hidden when the button gradient is `"none"` or the style is Outline. |
 | `btn_radius` | Button border radius | range | 0–30 px | `"4"` | 4 = the theme default; 30 gives a pill shape. |
-| `btn_text_color` | Button text color | color | blank allowed | — | Solid style only (hidden for Outline). Blank: light or dark text to match the button colour. |
+| `btn_text_color` | Button text color | color | blank allowed | — | Solid style only (hidden for Outline). Blank: light or dark text to match the button color. |
 
 ### Background
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `showbgimage` | Background image | pill_tabs | `"true"` (Show), `"false"` (Hide) | `"false"` | |
 | `bgimage` | Background image | image_picker | — | `""` | Hidden when `showbgimage` = `"false"`. |
-| `bgcolor` | Background color | color | blank allowed | `""` | Overlay colour over the image. Blank = theme `text_area_background`. Use an rgba/transparent-ish colour if the image must show through. |
-| `bg_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the banner background (own colour, else the theme text area colour). Hidden and inactive while `showbgimage` is on: the image wins. |
+| `bgcolor` | Background color | color | blank allowed | `""` | Overlay color over the image. Blank = theme `text_area_background`. Use an rgba/transparent-ish color if the image must show through. |
+| `bg_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the banner background (own color, else the theme text area color). Hidden and inactive while `showbgimage` is on: the image wins. |
 | `bg_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `bg_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 
@@ -77,8 +77,8 @@ Two identical sections (only the name differs). Order on the page: Progress Bann
 | `showbgimage` | Show background image | checkbox | — | `"false"` | |
 | `bgimage` | Background image | image_picker | — | `""` | Hidden when `showbgimage` = false. |
 | `bgimage_blur` | Background image blur | range | 0–20 px | `"0"` | Hidden when `showbgimage` = false. |
-| `background_color` | Background color | color | blank allowed | — | Overlay over the image. Text colour is picked automatically (light/dark) from this colour, or from `page_background` when blank. |
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the section background (own colour, else the page colour). Hidden and inactive while `showbgimage` is on: the image wins. |
+| `background_color` | Background color | color | blank allowed | — | Overlay over the image. Text color is picked automatically (light/dark) from this color, or from `page_background` when blank. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the section background (own color, else the page color). Hidden and inactive while `showbgimage` is on: the image wins. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Degrees. Hidden when the gradient is `"none"`. |
 | `shadow` | Add shadow to section | checkbox | — | `"false"` | |
@@ -142,9 +142,9 @@ Empty offer / ID list = never shows.
 | `btn_text` | Button text | text | — | `"Click here"` | |
 | `btn_action` | Button action | action | URL | `""` | |
 | `new_tab` | Open in new tab | checkbox | — | `"false"` | |
-| `btn_background_color` | Button background color | color | blank allowed | `""` | Blank = theme `accent_color`. Outline: border + text colour. |
-| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, from the button colour (blank: `accent_color`), fixed 135°, dims on hover. |
-| `btn_text_color` | Button text color | color | blank allowed | `""` | Solid buttons only. Blank: light or dark text to match the button colour. |
+| `btn_background_color` | Button background color | color | blank allowed | `""` | Blank = theme `accent_color`. Outline: border + text color. |
+| `btn_gradient` / `btn_gradient_color` | Button gradient / second color | select / color | `"none"`, `"linear"` / hex or blank | `"none"` / `""` | Solid only, from the button color (blank: `accent_color`), fixed 135°, dims on hover. |
+| `btn_text_color` | Button text color | color | blank allowed | `""` | Solid buttons only. Blank: light or dark text to match the button color. |
 | `btn_width` | Button width | pill_tabs | `"full"`, `"auto"` | `"full"` | |
 | `btn_style` | Button style | pill_tabs | `"solid"`, `"outline"` | `"solid"` | |
 | `btn_size` | Button size | pill_tabs | `"small"` (Sm), `"medium"` (Md), `"large"` (Lg) | `"small"` | |

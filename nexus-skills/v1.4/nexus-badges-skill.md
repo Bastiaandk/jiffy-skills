@@ -23,17 +23,17 @@ The value is the number of badges per row (width = 100 / value %), not a 12-colu
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
 | `badge_title` | Title badges | rich_text | — | `"Get all your badges"` | Heading above the badges. Empty removes the heading and its top padding. |
-| `badge_titlecolor` | Title color | color | hex or `""` | `""` | Blank: text colour derived from the section background (light/dark), else theme text colour. |
-| `badge_labelcolor` | Label color | color | hex or `""` | `""` | Colour of the label under each badge (`content`). |
-| `badge_overlaycolor` | Overlay color | color | hex or `""` | `""` | Text and border colour of the hover tooltip (locked/unlocked text). Blank: grey `#666666`. |
+| `badge_titlecolor` | Title color | color | hex or `""` | `""` | Blank: text color derived from the section background (light/dark), else theme text color. |
+| `badge_labelcolor` | Label color | color | hex or `""` | `""` | Color of the label under each badge (`content`). |
+| `badge_overlaycolor` | Overlay color | color | hex or `""` | `""` | Text and border color of the hover tooltip (locked/unlocked text). Blank: grey `#666666`. |
 | `badge_label_fontsize` | Label font size | range | 6–20 px | `"13"` | |
 | `badge_overlay_fontsize` | Overlay font size | range | 6–20 px | `"14"` | |
 
 ### Badge Section Background Settings
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `background_color` | Background color | color | hex or `""` | — | Section background. Blank: none. Title and label colours follow it (light/dark) unless set. |
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the background colour (blank colour: on the page colour). On the Rewards tab and the post page the `ba_*` overrides paint over colour and gradient. |
+| `background_color` | Background color | color | hex or `""` | — | Section background. Blank: none. Title and label colors follow it (light/dark) unless set. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the background color (blank color: on the page color). On the Rewards tab and the post page the `ba_*` overrides paint over color and gradient. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Hidden when the gradient is `"none"`. |
 | `shadow` | Add shadow to section | checkbox | `true` / `false` | `"false"` | |
@@ -113,4 +113,4 @@ Read the section first, then send every existing block ID plus the new one in `b
 - The editor never shows real unlock state; use `image_yes_show` to preview. Test unlocks as a student.
 - Offer badges relock if the offer is revoked (`currently_owned` is checked on every page load).
 - `kgbadge_trigger` is a dead legacy key from older versions. Do not write it; use `visibility_trigger`.
-- On the Rewards tab, `ba_*` colours on `jiffy_categories_rewards` override this section's colours. Change them there.
+- On the Rewards tab, `ba_*` colors on `jiffy_categories_rewards` override this section's colors. Change them there.

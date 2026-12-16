@@ -14,7 +14,7 @@ collections that lets a student show one group of collections, or everything fro
 ### Desktop Layout
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own colour. |
+| `background_gradient` | Gradient | select | `"none"`, `"linear"` | `"none"` | A linear gradient on top of the collection background. With a gradient the slider edges fade with a mask, like a collection without own color. |
 | `background_gradient_color` | Gradient second color | color | hex or `""` | `""` | Blank: an automatic lighter (dark base) or darker (light base) shade. Hidden when the gradient is `"none"`. |
 | `background_gradient_angle` | Gradient angle | range | 0–360 | `"135"` | Hidden when the gradient is `"none"`. |
 | `margin_desktop` | Outside spacing all collections | spacer | px | placeholder 10/10/10/10 | Margin around the whole section. Blank side = 10. |
@@ -42,16 +42,16 @@ nothing (the editor shows a note). Everything below `filter_mode` is hidden whil
 | `filter_remember` | Remember choice | pill_tabs | `"yes"` / `"no"` / `"auto"` | `"yes"` | `no`: every visit starts at "All", nothing is stored. `auto`: after the collections load, Nexus selects the first group (button order) that still has an unfinished lesson or module card, or "All" when everything is finished; the result is stored for the next visit's first paint. A manual choice holds for the browser session (sessionStorage), the next visit is automatic again. |
 | `filter_font_size` | Font size | range | 12–20 px | `"14"` | Buttons and dropdown. |
 | `filter_radius` | Button border radius | range | 0–30 | `"20"` | Buttons and dropdown; tabs keep fixed top corners. |
-| `filter_active_bg` | Active color | color | hex, blank | `""` | Blank = theme accent colour (`settings.accent_color`). Buttons: fill; Tabs: underline. |
-| `filter_active_gradient` | Active gradient | select | `"none"`, `"linear"` | `"none"` | Buttons only (hidden for tabs/dropdown). Fills the active button with a linear gradient from the active colour. |
-| `filter_active_gradient_color` | Active gradient second color | color | hex, blank | `""` | Blank = an automatic lighter or darker shade of the active colour. Hidden while `filter_active_gradient` = none. |
+| `filter_active_bg` | Active color | color | hex, blank | `""` | Blank = theme accent color (`settings.accent_color`). Buttons: fill; Tabs: underline. |
+| `filter_active_gradient` | Active gradient | select | `"none"`, `"linear"` | `"none"` | Buttons only (hidden for tabs/dropdown). Fills the active button with a linear gradient from the active color. |
+| `filter_active_gradient_color` | Active gradient second color | color | hex, blank | `""` | Blank = an automatic lighter or darker shade of the active color. Hidden while `filter_active_gradient` = none. |
 | `filter_active_gradient_angle` | Active gradient angle | range | 0–360 | `"135"` | Hidden while `filter_active_gradient` = none. |
-| `filter_active_text` | Active text color | color | hex, blank | `""` | Buttons only (hidden for tabs/dropdown). Blank = light or dark to match the active colour. |
-| `filter_bg` | Button color | color | hex, blank | `""` | Blank = transparent. Inactive buttons, tabs and the dropdown. Tabs with a colour (or a gradient) get an outline on top and sides; the underline stays the active marker. |
-| `filter_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | All styles: buttons, tabs and the dropdown (under its arrow). Without `filter_bg` the gradient runs on the page colour. A gradient button dims a little on hover. |
-| `filter_gradient_color` | Button gradient second color | color | hex, blank | `""` | Blank = an automatic lighter or darker shade of the button colour. Hidden while `filter_gradient` = none. |
+| `filter_active_text` | Active text color | color | hex, blank | `""` | Buttons only (hidden for tabs/dropdown). Blank = light or dark to match the active color. |
+| `filter_bg` | Button color | color | hex, blank | `""` | Blank = transparent. Inactive buttons, tabs and the dropdown. Tabs with a color (or a gradient) get an outline on top and sides; the underline stays the active marker. |
+| `filter_gradient` | Button gradient | select | `"none"`, `"linear"` | `"none"` | All styles: buttons, tabs and the dropdown (under its arrow). Without `filter_bg` the gradient runs on the page color. A gradient button dims a little on hover. |
+| `filter_gradient_color` | Button gradient second color | color | hex, blank | `""` | Blank = an automatic lighter or darker shade of the button color. Hidden while `filter_gradient` = none. |
 | `filter_gradient_angle` | Button gradient angle | range | 0–360 | `"135"` | Hidden while `filter_gradient` = none. |
-| `filter_text` | Button text color | color | hex, blank | `""` | Blank = light or dark to match `filter_bg` when set, else the page text colour. Lines (button border, tab outline and baseline) follow this setting or the page text colour, never the automatic text. |
+| `filter_text` | Button text color | color | hex, blank | `""` | Blank = light or dark to match `filter_bg` when set, else the page text color. Lines (button border, tab outline and baseline) follow this setting or the page text color, never the automatic text. |
 | `filter_spacing` | Spacing below filter | range | 0–40 px | `"16"` | |
 
 ### Block: `collection_banner` — "Collection"
@@ -100,7 +100,7 @@ All four hidden unless `collection_content` = `outline` or `outline_categories`.
 | `outline_title_show` | Show category titles | pill_tabs | `"show"` (Show), `"hide"` (Hide) | `"show"` | |
 | `outline_title_font_size` | Title font size | range | 12–32 px | `"20"` | Blank = 20. |
 | `outline_title_bold` | Bold title | pill_tabs | `"bold"` (Bold), `"regular"` (Regular) | `"bold"` | |
-| `outline_title_color` | Title color | color | hex or `""` | `""` | Blank = automatic light/dark heading colour. |
+| `outline_title_color` | Title color | color | hex or `""` | `""` | Blank = automatic light/dark heading color. |
 
 #### Card Styling
 | Setting ID | Label | Type | Values / range | Default | Notes |

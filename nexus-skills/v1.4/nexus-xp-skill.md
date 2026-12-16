@@ -72,7 +72,7 @@ XP is not visible in the Kajabi mobile app or a branded app: those ignore the th
 ### Animations
 | Setting ID | Label | Type | Values / range | Default | Notes |
 |---|---|---|---|---|---|
-| `xp_animations` | Animations | pill_tabs | `"show"` (Yes), `"hide"` (No) | `"show"` | Every page remembers per session what the student last saw there (a page that has not shown the new total yet starts from the total before the last gain); when the total is higher, it counts up from that value (1.5 s, starting 0.5 s after the page has loaded) while the pill or total throbs and shows the number in the accent colour, ends with a pulse, and the bar fills along; on a real gain the pill also sheds sparks. A refresh stays still. In the completion popup the gain, the total, the level and a bar count along. Always off for visitors with reduced motion. |
+| `xp_animations` | Animations | pill_tabs | `"show"` (Yes), `"hide"` (No) | `"show"` | Every page remembers per session what the student last saw there (a page that has not shown the new total yet starts from the total before the last gain); when the total is higher, it counts up from that value (1.5 s, starting 0.5 s after the page has loaded) while the pill or total throbs and shows the number in the accent color, ends with a pulse, and the bar fills along; on a real gain the pill also sheds sparks. A refresh stays still. In the completion popup the gain, the total, the level and a bar count along. Always off for visitors with reduced motion. |
 
 ### Level-up
 | Setting ID | Label | Type | Values / range | Default | Notes |
@@ -102,11 +102,11 @@ Two headers. The icon itself is a theme setting: `icon_xp` in Settings → Jiffy
 
 | Setting ID | Label | Type | Default | Notes |
 |---|---|---|---|---|
-| `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (title bar pill without "Create button" or with Button style Outline, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text colour. On a solid pill the icon follows the button text instead. The icons flying in after a popup take the colour of the icon they land in. Blank: the colour of the text around it (title text, Rewards text), so it always stays readable. |
-| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses six lightness steps of this colour's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this colour too. |
+| `xp_icon_color` | Icon color | color | `""` | Header "XP icon". The XP icon (title bar pill without "Create button" or with Button style Outline, completion popup, Rewards total, XP points overview) and its effects: sparks and pulse ring. Text (the floating "+XP", the count-up number, the popup's "+XP" number) always keeps its own text color. On a solid pill the icon follows the button text instead. The icons flying in after a popup take the color of the icon they land in. Blank: the color of the text around it (title text, Rewards text), so it always stays readable. |
+| `bar_color` | Bar color | color | `""` | Header "Progress bar". The filled part of the bar (hover popover, completion popup, Rewards overview and its module mini bars). Blank: primary color. The Rewards XP breakdown donut uses six lightness steps of this color's hue. Level icons without their own `icon_color`, and the level-up popup's icon circle and button, use this color too. |
 | `bar_gradient` | Bar gradient | select | `"none"` | `"none"` or `"linear"`. Fill only, always left to right (no angle setting). |
 | `bar_gradient_color` | Bar gradient second color | color | `""` | Blank: a clearly lighter (dark bar, 50% white) or darker (light bar, 35% black) shade. Hidden while `bar_gradient` = none. |
-| `bar_track_color` | Track color | color | `""` | The empty part of the bar, one flat colour; also the module mini bars and (softened) the track of the Rewards XP breakdown donut. Blank: `#bbbbbb`. |
+| `bar_track_color` | Track color | color | `""` | The empty part of the bar, one flat color; also the module mini bars and (softened) the track of the Rewards XP breakdown donut. Blank: `#bbbbbb`. |
 
 
 ### Block: `xp_level` — "Level"
@@ -116,10 +116,10 @@ Two headers. The icon itself is a theme setting: `icon_xp` in Settings → Jiffy
 | `min_xp` | XP needed | text | `"0"` | Whole number. Blocks are sorted by this value, not by their order. |
 | `icon` | Icon | select | `"fas fa-star"` | `"fas fa-star"` (Star), `"fas fa-gem"`, `"fas fa-bolt"`, `"fas fa-medal"`, `"fas fa-trophy"`, `"fas fa-crown"`, `"fas fa-seedling"`, `"fas fa-compass"`, `"fas fa-rocket"`, `"fas fa-fire"`, `"fas fa-shield-alt"`, `"fas fa-heart"`, `"custom"`. |
 | `icon_custom` | Custom icon | text | — | A Font Awesome class, e.g. `"fas fa-dragon"`; a full `<i class="…">` tag is accepted too. Only used with `icon` = `"custom"`. |
-| `icon_color` | Icon color | color | `""` | Blank: the bar color (`bar_color`). Use per-level colours for a bronze/silver/gold feel. |
+| `icon_color` | Icon color | color | `""` | Blank: the bar color (`bar_color`). Use per-level colors for a bronze/silver/gold feel. |
 
 Without any Level block Nexus uses Starter 0 (seedling), Explorer 100 (compass), Achiever 300
-(medal), Master 600 (crown) in the accent colour. **The first Level block replaces all four
+(medal), Master 600 (crown) in the accent color. **The first Level block replaces all four
 defaults.** When the lowest block starts above 0 XP, Nexus puts a start level under it at 0 XP
 (`xp_base_level`, default "Starter", seedling icon), so reaching the lowest block is a real
 level-up; a block at `min_xp` `"0"` replaces that start level.

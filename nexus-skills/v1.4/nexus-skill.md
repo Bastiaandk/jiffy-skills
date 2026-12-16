@@ -156,7 +156,7 @@ leaves the list alone.
 | Setting type | Write | Example |
 |---|---|---|
 | `range` | number as string, no unit (the code adds `px`, `%`, `rem`) | `"24"` |
-| `color` | hex `#rrggbb`, or `rgba(r, g, b, a)` for a colour with transparency (since 1.4.0) (how Kajabi stores it; the editor shows it as `#rrggbbaa`). Keep an `rgba` value you read as it is; a sub-skill that says "hex" for a colour means this type. `""` = automatic/fallback where the sub-skill allows blank | `"#1E5EFF"`, `"rgba(0, 0, 0, 0.5)"` |
+| `color` | hex `#rrggbb`, or `rgba(r, g, b, a)` for a color with transparency (since 1.4.0) (how Kajabi stores it; the editor shows it as `#rrggbbaa`). Keep an `rgba` value you read as it is; a sub-skill that says "hex" for a color means this type. `""` = automatic/fallback where the sub-skill allows blank | `"#1E5EFF"`, `"rgba(0, 0, 0, 0.5)"` |
 | `select`, `pill_tabs` | the **value**, never the label | `"grid3"`, not `"Grid: 3 posts"` |
 | `checkbox` | `true` / `false` (the code accepts `"true"` / `"false"` as well) | `true` |
 | `spacer` | object with `top`, `right`, `bottom`, `left` in px; copy the format of the saved value when one exists | `{"top": 10, "right": 0, "bottom": 10, "left": 0}` |
