@@ -148,7 +148,11 @@ Raw HTML, CSS and JavaScript, printed as-is (the same technique as Kajabi's own 
 | `width` | Width | grid | `"1"`–`"12"` (twelfths) | `"6"` | |
 | `code` | HTML, CSS and JavaScript | textarea | raw markup | `""` | Wrap CSS in `<style>` and JavaScript in `<script>` tags. Liquid is not executed. A `<style>` here is page-wide; scope it with the block (`#block-<block id>`) when it must not leak. In the editor an empty block shows a placeholder line; for students it renders nothing. |
 
-Then Display Conditions (shared) and Background (shared, but defaults `background_color` `""` and `shadow` `"false"` in every section). Its layout groups are shorter than the card's:
+Then Display Conditions (shared) and Background (shared, but defaults `background_color` `""` and `shadow` `"false"` in every section).
+
+**Hidden is not inactive.** With trigger `post` or `level` the block is always in the page and hidden in the browser, so its JavaScript runs for every student, also while the block is hidden. With `offer`, `category` or `date` Liquid decides: a hidden block is not in the page and its code does not run. Code that may only run for students who meet the condition needs one of those three triggers.
+
+Its layout groups are shorter than the card's:
 
 | Group | Settings |
 |---|---|
