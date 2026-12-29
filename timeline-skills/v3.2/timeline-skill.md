@@ -95,6 +95,22 @@ emails. And a deadline should be real: do not suggest one that means nothing.
 
 ## 4. Playbook: build a funnel
 
+**Who copies and pastes?** Steps marked "creator" are for the creator, unless you can operate their
+browser (for example Claude in Chrome). Then offer to do the copying and pasting yourself:
+
+1. **Ask first.** Name the pages you will change and what goes where. Wait for a yes.
+2. Reload the wizard in the Kajabi editor, so the code has the latest settings. Click the **Copy
+   button** and paste in the Custom Code block on the target page. **Never type, rebuild or shorten
+   the code**, and do not send it through `update_theme_content`.
+3. The button shows **Copied ✓** for 3 seconds when it worked. "Copy failed, try again" means nothing
+   was copied: do not paste. Opening the opt-in page with `?jiffytestmode` shows a browser message
+   that can block you until someone clicks OK; tell the creator beforehand.
+4. Replacing code: remove the old code from the block completely before you paste.
+5. Save the page, then check the pasted code with the audit in §6.
+
+If copying or pasting fails, give the creator the instructions instead. No browser access: the
+creator does it, as described per step.
+
 Do the steps in this order. Confirm the plan with the user before you create or change anything on
 their site.
 
@@ -306,8 +322,8 @@ registration key, a global setting). Do not repeat the registration key in chat.
 ## 9. Rules for every write
 
 - **Never write or reconstruct the generated code yourself**, also not from code you read on a page
-  or from this file. Always let the creator use the Copy buttons in the wizard. Do not edit a pasted
-  block to change a value.
+  or from this file. The code always comes from the Copy buttons in the wizard, clicked by the
+  creator or by you in their browser (§4). Do not edit a pasted block to change a value.
 - **Writes are immediate** on every page. The setup page has no visitors, but the opt-in and offer
   pages do: ask before writing to a published page.
 - **Send only changed keys.** `update_theme_content` deep-merges:
