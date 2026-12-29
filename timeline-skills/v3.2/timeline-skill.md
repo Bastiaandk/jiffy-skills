@@ -86,7 +86,8 @@ message**, with a default per question. Write nothing until the user answers or 
 3. **What starts the clock?** A Kajabi opt-in form (default), or Zapier for a start outside Kajabi.
 4. **Which pages exist already?** Opt-in page, special offer page, page after expiry.
 5. **What happens at the deadline?** Default: redirect to a page without the special price.
-6. **Which emails** should go out? Default: one at the start, one halfway, one on the last day.
+6. **Which emails** should go out? Default: one at the start, one halfway, one on the last day. The
+   form uses Single Opt-In (§4, Step 1).
 7. **Style:** brand colours for the timer and the language of the labels.
 
 Tell the user where the timer stops: it closes the *page*, not the Kajabi offer. Someone who has the
@@ -125,6 +126,15 @@ their site.
    "Timeline - Spring offer". **Never make it required**: visitors do not see it.
 4. Read the form back with `get_form`. The **Field ID is the number in the field's `handle`**:
    `custom_7` → Field ID `7`. Do not use the field's long `id`.
+5. **Use Single Opt-In.** This is our advice for every Timeline Funnel. New Kajabi forms are set to
+   Double Opt-In by default, and the MCP cannot see or change it. Ask the creator to set it in
+   Kajabi: Marketing › Forms › the form › Opt-in Settings › **Single Opt-In**.
+   **Warn the creator who wants to keep Double Opt-In:** the timer starts when the form is submitted,
+   but for someone who is not subscribed yet, the contact, the Timeline field and the emails only
+   follow after they confirm by email. The time until then is lost. Advise against Double Opt-In with
+   a short timer, such as 1 hour: the offer can be over before the first email arrives. If they still
+   choose it, use a longer duration and plan the emails for late confirmation.
+6. Check that visitors can submit the form: a required dropdown without options blocks every opt-in.
 
 ### Step 2 — Field ID and cookie (you)
 
@@ -139,7 +149,9 @@ Step 1 shows the same number in the editor.
   is published. Use the **full URL**, not an internal page link. Opt-in and offer page must be on
   the **same Kajabi site and domain**: the trigger keeps only the path of the thank-you URL.
 - **Creator:** Step 3 › **Copy Trigger for Opt-in Form** › paste in a Custom Code block at the
-  **end** of the opt-in page. The trigger supports one form on that page.
+  **end** of the opt-in page. One copy of the trigger works for every form on that page that has the
+  Timeline field; other forms are skipped. Set the special offer page as thank-you page on each of
+  those form blocks. Triggers copied before 3.2.8 only support the first form on the page.
 - **Zapier:** set `timelinestart: "zapier"`. Creator: **Copy Trigger for Zapier** › paste in a Code
   by Zapier step (JavaScript) › map its output `timeline` to the Timeline field of the contact in
   the Kajabi step. You cannot build the Zap.
@@ -180,6 +192,7 @@ Leave Part 1 off the opt-in page, the page after expiry and this setup page.
    back: the link must still contain the literal `{{custom_7}}`, not `%7B%7Bcustom_7%7D%7D`.
 4. **Every email must arrive before the deadline.** Compare the day offsets with the duration.
 5. The form must start the sequence: an automation "form is submitted" → "subscribe to sequence".
+   Different forms on the opt-in page each need their own automation.
 6. Sequence emails you add are drafts. The creator opens and saves each one in Kajabi.
 
 Only contacts who came through the trigger have a code. Existing contacts who get the link in a
@@ -194,7 +207,10 @@ Use a browser that is not logged in to Kajabi.
    the timeline cookies and always shows the full duration. It never redirects.
 2. **The real thing:** opt in with a new email address and check that (a) you land on the offer page
    with a running timer, (b) the Timeline field of the contact is filled, (c) the link in the first
-   email opens the page with the same remaining time.
+   email opens the page with the same remaining time. With several forms, test each one, each time
+   as a new visitor: a new email address and no timeline cookie (open the opt-in page once with
+   `?jiffytestmode`, then again without it). With Double Opt-In, confirm the email before you check
+   the contact; until then the submission shows "Pending confirmation" and there is no contact.
 3. **Expiry:** the only true test is a short duration (for example 2 minutes, midnight off), with
    Part 1 copied again. Put the real duration back afterwards **and copy Part 1 again**.
 
@@ -213,6 +229,7 @@ email link, the two test links, and anything you could not check.
 | Cookie on/off or cookie days | **Trigger for opt-in form** and **Part 1** |
 | Field ID | **Trigger for opt-in form**, **Part 1** and **every email link**; for Zapier: the field mapping in the Zap |
 | Special offer page URL | Every email link, and the thank-you page of the opt-in form |
+| Second form added to the opt-in page | Nothing if the trigger is from 3.2.8 or later. Older trigger: **Trigger for opt-in form**. Check the new form itself with §4, Steps 1, 3 and 7 |
 | Opt-in page URL, Admin Preview Width | Nothing (only used inside the wizard) |
 
 - **"Replace" means: remove the old code first.** With two copies of Part 1
@@ -235,8 +252,11 @@ opt-in and offer pages (`list_landing_pages`, match on URL), take `active_theme_
 **Opt-in page**
 - A code block contains `Timeline code for Kajabi form and landing page`, and it is visible.
 - `tlcustom` = the Field ID; `setcookie` and `setcookiedays` match the wizard.
-- The form block uses a form that has the field `custom_<Field ID>`, not required.
-- `thank_you` is the full URL of the special offer page.
+- Every form block that belongs to the funnel uses a form with the field `custom_<Field ID>`, not
+  required, and has the full URL of the special offer page in `thank_you`.
+- More than one form block on the page, also when one is not part of the funnel? The trigger must
+  contain `connectForm`. If it does not, it was copied before 3.2.8 and only the first form on the
+  page works.
 
 **Special offer page**
 - Exactly one block contains `Timeline Guard Script - Part 1`. It is the first content of the page
@@ -262,6 +282,9 @@ Run the audit first; it finds most causes. Explain the cause in the words of the
 | Timer shows `--` and does not count | Part 1 is missing on that page |
 | Everyone is redirected at once | No code in the link; wrong Field ID; or the offer really expired |
 | Redirected right after opting in | Wrong Field ID; trigger missing on the opt-in page; thank-you page is an internal link or on another domain |
+| First form works, second form redirects or keeps reloading | The trigger was copied before 3.2.8: copy it again and replace the old code |
+| Submission is there, but no contact and no emails | The form uses Double Opt-In and the subscriber has not confirmed yet. The timer is already running: advise Single Opt-In |
+| Nobody can submit the form | A required field cannot be filled in, for example a dropdown without options |
 | Offer page keeps reloading | Expiry action is Redirect, but the redirect URL is empty or is the offer page itself |
 | Existing contacts are redirected from a broadcast | They never opted in through the trigger, so their field is empty |
 | Page flashes before the redirect | Part 1 is not at the very top |
