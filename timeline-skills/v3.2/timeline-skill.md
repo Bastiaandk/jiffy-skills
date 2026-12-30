@@ -63,6 +63,7 @@ not "a choice":
 | `timelinestart` is `form` and `optin_url` is empty | Step 3, red | Ask for the opt-in page URL |
 | `special_offer_url` is empty | Step 7, red | Ask for the offer page URL. Without it there is no email link |
 | `hidequery` is on and `setcookie` is off | Step 6, red | Turn the cookie on |
+| Redirect tracking is enabled and `tlredirect_extra_params` has invalid names | Step 4, red | Correct or remove names that contain characters other than letters, numbers, `_` or `-`, or equal `t` |
 | `timelineform` is empty, or that form has no field `custom_<tlcustom>` | Step 1, no red message | Do Steps 1 and 2 of the playbook. The template's own form and Field ID belong to another site |
 | Days, hours and minutes are all 0 and `tltimeendday` is off | No message | Ask for the duration |
 
@@ -165,6 +166,10 @@ Set the duration and the action at the deadline (§8). Check:
 - The redirect URL is a **different page**, and that page does not contain Part 1.
 - **"Till midnight"** extends the offer to 23:59 of its last day, in the visitor's time zone. Opt-in
   Monday 10:00 with 1 day and 3 hours = Tuesday 13:00, so the offer ends Tuesday 23:59.
+- **Preserve tracking parameters on redirect** is optional and off by default. When on, it forwards
+  `utm_*`, `fbclid`, `gclid`, `gbraid`, `wbraid`, `msclkid` and valid additional names from the offer
+  URL. Incoming values replace matching destination parameters. Only values present on the offer
+  page are forwarded. Discuss consent and privacy before forwarding them to another domain.
 
 ### Step 5 — Look of the timer (you)
 
@@ -223,7 +228,7 @@ email link, the two test links, and anything you could not check.
 
 | Changed setting | Copy and paste again |
 |---|---|
-| Duration, midnight, expiry action, redirect URL, messages | **Part 1** |
+| Duration, midnight, expiry action, redirect URL, messages, redirect tracking settings | **Part 1** |
 | Hide Timeline Code from URL | **Part 1** |
 | Timer colours, sizes, labels, days/seconds, animation | **Part 2**, at every place it is used |
 | Cookie on/off or cookie days | **Trigger for opt-in form** and **Part 1** |
@@ -263,6 +268,8 @@ opt-in and offer pages (`list_landing_pages`, match on URL), take `active_theme_
   and is not hidden (section, block, desktop and mobile).
 - `setcookienumber` = the Field ID; `tltimeday`, `tltimehour`, `tltimemin`, `tltimeendday`,
   `tlenable_end_action` and `tlaction` match the wizard.
+- Check that the copied Part 1 matches the redirect tracking setting; when enabled, it contains
+  `incomingTrackingParams` and the valid additional names in `additionalTrackingParams`.
 - At least one block contains `Part 2: Timer display`, below Part 1.
 
 **Emails:** each link to the offer page ends in `?t={{custom_<Field ID>}}`.
@@ -294,7 +301,8 @@ Run the audit first; it finds most causes. Explain the cause in the words of the
 | Email link shows or sends the merge tag literally | Link was not copied exactly, or the braces were encoded |
 | Two funnels mix up | Both use the same Field ID |
 | Redirect message shows "X" instead of a number | Part 1 was copied before 3.2.7: copy it again |
-| Tracking codes (UTM) disappear from the URL | "Hide Timeline Code from URL" removes everything after the `?` |
+| Tracking codes (UTM) disappear from the offer URL | Old Part 1 removes the whole query when Hide is on; copy the current Part 1 again |
+| Tracking codes are missing after a redirect | Enable Preserve tracking parameters in Step 4, check they are present on the offer URL, and copy Part 1 again. Additional names must be valid |
 | Offer with "till midnight" ends at an odd time instead of 23:59 | Part 1 was copied before 3.2.7 and the duration has hours or minutes: copy it again |
 | Test link redirects | Part 1 was copied before 3.2.5: copy it again |
 
@@ -319,6 +327,7 @@ Values are strings in the API, also numbers; checkboxes accept `true`/`false`.
 | 4 | `tltimeendday` | Add remaining time till customers midnight · extends the offer to 23:59 of its last day, in the visitor's time zone |
 | 4 | `tlenable_end_action` | Action on expiry · `none`, `redirect` |
 | 4 | `tlaction` | Redirect url · full URL, required with `redirect` |
+| 4 | `tlredirect_preserve_tracking`, `tlredirect_extra_params` | Preserve tracking parameters on redirect · default off; extra names comma-separated, letters/numbers/underscore/hyphen only, `t` reserved |
 | 4 | `tlredirect_delay`, `tlredirect_delay_seconds`, `tlredirect_delay_message` | Message before redirect · 1–30 seconds · text, `{n}` = seconds left |
 | 4 | `tlenable_expired_message`, `tlexpired_message` | Only with `none`: full-screen message that covers the page |
 | 5 | `tlnumber_size`, `tlnumber_weight`, `number_color` | Numbers · 0–150 px · 100–900 · color |
@@ -330,7 +339,7 @@ Values are strings in the API, also numbers; checkboxes accept `true`/`false`.
 | 5 | `animationtype` | `none`, `flip`, `ring`. For ring: `ring_color`, `ring_track_color`, `ring_width` 1–8 |
 | 5 | `days`, `hours`, `minutes`, `seconds` | Label texts, in the language of the offer page |
 | 5 | `gridwidth` | Admin Preview Width · wizard only |
-| 6 | `hidequery` | Hide Timeline Code from URL · only together with `setcookie` |
+| 6 | `hidequery` | Hide only the Timeline `t` parameter from URL; other parameters remain · only together with `setcookie` |
 | 7 | `special_offer_url` | Special Offer Page URL · full URL without `?` |
 
 With `none` and no expired message, the page simply stays open after the deadline and only the timer
